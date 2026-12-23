@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bokaro Thermal Sandhyakalin Degree College (BTSDC) | Estd. 1994</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#162447',
+                            900: '#0f1b3d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Full-bleed scenic campus backdrop with rich dark overlay for strong readability */
+        .campus-bg {
+            background-image:
+                linear-gradient(
+                    112deg,
+                    rgba(10, 26, 20, 0.88) 0%,
+                    rgba(15, 36, 28, 0.75) 48%,
+                    rgba(12, 24, 32, 0.70) 100%
+                ),
+                radial-gradient(circle at 18% 20%, rgba(34, 197, 94, 0.16), transparent 45%),
+                radial-gradient(circle at 82% 72%, rgba(217, 119, 6, 0.14), transparent 50%),
+                url('BG1.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        @media (max-width: 1024px) {
+            .campus-bg { background-attachment: scroll; }
+        }
+
+        /* Hover animations */
+        .card-lift {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+        }
+        .card-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 22px 38px -12px rgba(0, 0, 0, 0.4);
+        }
+        .notice-card:hover .megaphone-svg,
+        .syllabus-card:hover .megaphone-svg {
+            transform: rotate(-8deg) scale(1.06);
+        }
+        .megaphone-svg {
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Modal backdrop */
+        .modal-backdrop {
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        /* Page fade-in */
+        @keyframes pageFade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .page-view {
+            animation: pageFade 0.28s ease-out;
+        }
+
+        /* Toast slide-up */
+        @keyframes toastIn {
+            from { opacity: 0; transform: translate(-50%, 16px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .toast-animate {
+            animation: toastIn 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-800 antialiased overflow-x-hidden flex flex-col min-h-screen">
+
+    <!-- ==================== FIXED GLASSMORPHIC HEADER ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-black/30 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Left: Official BTSDC Logo -->
+                <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 group focus:outline-none text-left">
+                    <div class="bg-white rounded-xl p-1.5 shadow-lg shadow-black/25 group-hover:scale-105 transition-transform duration-200 flex items-center justify-center">
+                        <img src="logo.png" alt="BTSDC Logo" class="w-11 h-11 object-contain">
+                    </div>
+                    <div class="hidden sm:block text-white leading-tight">
+                        <span class="block font-display font-bold text-sm tracking-wide">BTSDC</span>
+                        <span class="block text-[11px] text-white/75 font-medium">Estd. 1994</span>
+                    </div>
+                </button>
+
+                <!-- Right: Single-Row Desktop Navigation (No Student Login) -->
+                <nav class="hidden xl:flex items-center space-x-1" aria-label="Main Navigation">
+                    <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-link px-3 py-2 text-[13px] font-semibold rounded-xl transition-colors">Home</button>
+                    <button type="button" data-nav="faculties" onclick="navigateTo('faculties')" class="nav-link px-3 py-2 text-[13px] font-semibold rounded-xl transition-colors">Faculties</button>
+                    <a href="https://bbmkuniv.in/login" target="_blank" rel="noopener noreferrer" class="px-3 py-2 text-[13px] font-semibold text-white/90 hover:text-amber-300 transition-colors rounded-xl hover:bg-white/10">Admit Card</a>
+                    <a href="https://bbmkuniv.in/bbmkumarks/login" target="_blank" rel="noopener noreferrer" class="px-3 py-2 text-[13px] font-semibold text-white/90 hover:text-amber-300 transition-colors rounded-xl hover:bg-white/10">Marks Entry</a>
+                    <a href="https://bbmkuniv.in/login" target="_blank" rel="noopener noreferrer" class="px-3 py-2 text-[13px] font-semibold text-white/90 hover:text-amber-300 transition-colors rounded-xl hover:bg-white/10">Result</a>
+                    <a href="admission.html" class="px-3 py-2 text-[13px] font-semibold text-white/90 hover:text-amber-300 transition-colors rounded-xl hover:bg-white/10">Admission</a>
+                    <a href="syllabus.html" class="px-3 py-2 text-[13px] font-semibold text-white/90 hover:text-amber-300 transition-colors rounded-xl hover:bg-white/10">Syllabus</a>
+                    <button type="button" data-nav="non-teaching" onclick="navigateTo('non-teaching')" class="nav-link px-3 py-2 text-[13px] font-semibold rounded-xl transition-colors">Non-Teaching</button>
+                    <button type="button" data-nav="contact" onclick="navigateTo('contact')" class="nav-link px-3 py-2 text-[13px] font-semibold rounded-xl transition-colors">Contact US</button>
+                </nav>
+
+                <!-- Mobile Hamburger Toggle -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="xl:hidden p-2 rounded-xl text-white hover:bg-white/15 focus:outline-none">
+                    <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-slate-900/95 backdrop-blur-lg border-t border-white/10 px-4 pt-2 pb-5 space-y-1">
+            <button type="button" onclick="navigateTo('home'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-white/10">Home</button>
+            <button type="button" onclick="navigateTo('faculties'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-white/90 hover:bg-white/10">Faculties</button>
+            <a href="https://bbmkuniv.in/login" target="_blank" rel="noopener noreferrer" onclick="toggleMobileMenu();" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-white/90 hover:bg-white/10">Admit Card</a>
+            <a href="https://bbmkuniv.in/bbmkumarks/login" target="_blank" rel="noopener noreferrer" onclick="toggleMobileMenu();" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-white/90 hover:bg-white/10">Marks Entry</a>
+            <a href="https://bbmkuniv.in/login" target="_blank" rel="noopener noreferrer" onclick="toggleMobileMenu();" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-white/90 hover:bg-white/10">Result</a>
+            <a href="admission.html" onclick="toggleMobileMenu();" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-white/90 hover:bg-white/10">Admission</a>
+            <a href="syllabus.html" onclick="toggleMobileMenu();" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-white/90 hover:bg-white/10">Syllabus</a>
+            <button type="button" onclick="navigateTo('non-teaching'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-white/90 hover:bg-white/10">Non-Teaching</button>
+            <button type="button" onclick="navigateTo('contact'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-white/90 hover:bg-white/10">Contact US</button>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT (SPA VIEWS) ==================== -->
+    <main class="campus-bg flex-1 pt-28 pb-20 px-4 sm:px-6 lg:px-8 flex items-center">
+        <div class="max-w-7xl mx-auto w-full">
+
+            <!-- ========== VIEW 1: HOME ========== -->
+            <section id="view-home" class="page-view">
+                <div class="max-w-3xl mx-auto">
+                    <!-- Centered: Heading & Principal's Message -->
+                    <div class="text-white space-y-6 text-center">
+                        <div class="space-y-2">
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-xs font-semibold tracking-wider uppercase text-amber-200">
+                                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                                Bokaro Thermal, Jharkhand
+                            </span>
+                            <h1 class="font-display font-extrabold text-3xl sm:text-4xl xl:text-[2.65rem] leading-[1.15] tracking-tight drop-shadow-md uppercase">
+                                Welcome to<br>Bokaro Thermal<br>Sandhyakalin<br>Degree College
+                            </h1>
+                            <p class="font-display font-bold text-2xl sm:text-3xl text-amber-300 drop-shadow-sm pt-1">
+                                Estd. 1994
+                            </p>
+                        </div>
+
+                        <div class="bg-black/30 backdrop-blur-md border border-white/15 rounded-2xl p-5 sm:p-6 shadow-xl text-left">
+                            <div class="flex items-center gap-2 mb-3">
+                                <div class="w-1 h-5 bg-amber-400 rounded-full"></div>
+                                <h2 class="font-display font-bold text-base sm:text-lg text-white tracking-wide">Principal's Message</h2>
+                            </div>
+                            <blockquote class="text-sm sm:text-[15px] text-white/90 leading-relaxed font-normal mb-4">
+                                &ldquo;Education is one of the means to transmit the light of life and spread the radiance of it in the ambience in which we live. Keeping this virtue in mind we at Bokaro Thermal Sandhyakalin Degree College aim at the integral development of each student and lay a lot of impetus on honing every aspect of child's personality that works towards nurturing the child into a happy and well equipped human being.&rdquo;
+                            </blockquote>
+                            <div class="pt-3 border-t border-white/15">
+                                <p class="font-display font-bold text-sm text-amber-300">Prof. Gupteshwar Prasad Singh</p>
+                                <p class="text-xs text-white/80 font-medium">(Principal, BTSDC BOKARO THERMAL)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== VIEW 2: FACULTIES ========== -->
+            <section id="view-faculties" class="page-view hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-10 items-start">
+                    <aside class="lg:col-span-4 lg:sticky lg:top-28 space-y-6 text-white">
+                        <div class="space-y-3">
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-semibold tracking-wider uppercase text-amber-200">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                Academic Staff
+                            </span>
+                            <h1 class="font-display font-extrabold text-4xl sm:text-5xl tracking-tight leading-[1.08] uppercase drop-shadow-md">College<br>Faculties</h1>
+                            <p class="text-sm text-white/80 leading-relaxed max-w-md">Meet our dedicated educators committed to academic excellence, mentorship, and holistic student development.</p>
+                        </div>
+                        <div class="bg-black/35 backdrop-blur-md border border-white/15 rounded-2xl p-5 space-y-4">
+                            <input id="faculty-search" type="text" placeholder="Search by name, subject or role..." class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm text-white placeholder-white/55 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-white/70">Filter by Subject</span>
+                                    <span id="faculty-count" class="text-xs font-medium text-amber-300">7 Faculty</span>
+                                </div>
+                                <div id="filter-pills" class="flex flex-wrap gap-2"></div>
+                            </div>
+                        </div>
+                    </aside>
+                    <div class="lg:col-span-8">
+                        <div id="faculty-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+                        <div id="faculty-empty" class="hidden bg-white rounded-2xl p-10 text-center shadow-xl">
+                            <h3 class="font-display font-bold text-slate-900 text-lg">No faculty members found</h3>
+                            <button type="button" onclick="resetFacultyFilters()" class="mt-4 px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-semibold">Reset Filters</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== VIEW 3: NON-TEACHING ========== -->
+            <section id="view-non-teaching" class="page-view hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-center">
+                    <aside class="lg:col-span-5 space-y-6 text-white">
+                        <div class="space-y-3">
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-semibold tracking-wider uppercase text-amber-200">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                Administration
+                            </span>
+                            <h1 class="font-display font-extrabold text-4xl sm:text-5xl tracking-tight leading-[1.08] uppercase drop-shadow-md">Non-Teaching<br>Faculties</h1>
+                            <p class="text-sm text-white/85 leading-relaxed max-w-md">Connect with our administrative office and student support staff for admissions, examination records, and documentation.</p>
+                        </div>
+                    </aside>
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6" id="staff-grid"></div>
+                </div>
+            </section>
+
+            <!-- ========== VIEW 5: CONTACT US ========== -->
+            <section id="view-contact" class="page-view hidden">
+                <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <div class="lg:col-span-5 text-white space-y-5">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-semibold tracking-wider uppercase text-amber-200">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            Bokaro Thermal, Jharkhand
+                        </span>
+                        <h1 class="font-display font-extrabold text-4xl sm:text-5xl xl:text-[3.5rem] tracking-tight leading-[1.06] uppercase drop-shadow-md">Contact<br>Us</h1>
+                        <p class="text-sm sm:text-[15px] text-white/85 leading-relaxed max-w-md">Have questions about admissions, examinations, syllabus, or academic records? Reach out directly to our college office.</p>
+                        <div class="bg-black/30 backdrop-blur-md border border-white/15 rounded-2xl p-4 max-w-md flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div class="text-xs sm:text-sm text-white/85">
+                                <p class="font-semibold text-white">College Office Hours</p>
+                                <p class="text-white/75 mt-0.5">Monday – Saturday (Evening Session)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 flex justify-center lg:justify-end">
+                        <article class="card-lift w-full max-w-lg bg-white rounded-2xl p-6 sm:p-8 shadow-2xl border border-slate-100 space-y-6">
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                                <div>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-amber-600">BTSDC Helpdesk</span>
+                                    <h2 class="font-display font-extrabold text-2xl text-navy-900">Reach Us</h2>
+                                </div>
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Email:</p>
+                                <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+                                    <a href="mailto:contact.btsdc@gmail.com" class="text-sm font-semibold text-navy-800 hover:text-amber-600 transition break-all">contact.btsdc@gmail.com</a>
+                                    <button type="button" onclick="copyText('contact.btsdc@gmail.com', 'Email address copied!')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 border border-slate-200 text-[11px] font-semibold text-slate-700 hover:text-amber-700 transition">Copy</button>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Mobile Number:</p>
+                                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+                                    <div><span class="font-bold text-navy-900">+91-9122865898</span><span class="block text-[11px] text-slate-500">Principal</span></div>
+                                    <a href="tel:+919122865898" class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold">Call</a>
+                                </div>
+                                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+                                    <div><span class="font-bold text-navy-900">+91-7209435354</span><span class="block text-[11px] text-slate-500">Controller of Examinations</span></div>
+                                    <a href="tel:+917209435354" class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold">Call</a>
+                                </div>
+                                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+                                    <div><span class="font-bold text-navy-900">+91-7209113845</span><span class="block text-[11px] text-slate-500">Head Clerk</span></div>
+                                    <a href="tel:+917209113845" class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold">Call</a>
+                                </div>
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Address:</p>
+                                <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80 text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">
+                                    Bokaro Thermal Sandhyakalin Degree College,<br>
+                                    Infront of DVC + 2 High School &amp; DVC Hospital,<br>
+                                    Bokaro Thermal, Jharkhand, 829107
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slate-950 text-slate-400 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="text-center sm:text-left">
+                <p class="font-display font-bold text-white text-sm">Bokaro Thermal Sandhyakalin Degree College (BTSDC)</p>
+                <p class="mt-0.5">Estd. 1994 &bull; Bokaro Thermal, Jharkhand, 829107</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-5">
+                <button type="button" onclick="navigateTo('home')" class="hover:text-amber-300 transition">Home</button>
+                <button type="button" onclick="navigateTo('faculties')" class="hover:text-amber-300 transition">Faculties</button>
+                <a href="admission.html" class="hover:text-amber-300 transition">Admission</a>
+                <a href="syllabus.html" class="hover:text-amber-300 transition">Syllabus</a>
+                <button type="button" onclick="navigateTo('non-teaching')" class="hover:text-amber-300 transition">Non-Teaching</button>
+                <button type="button" onclick="navigateTo('contact')" class="hover:text-amber-300 transition">Contact US</button>
+            </div>
+            <p class="text-slate-500">&copy; 2026 BTSDC. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ==================== REUSABLE MODAL ==================== -->
+    <div id="app-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 modal-backdrop bg-black/65" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden">
+            <div id="modal-header" class="px-6 py-4 bg-navy-900 text-white flex items-center justify-between">
+                <h3 id="modal-title" class="font-display font-bold text-lg">Modal</h3>
+                <button type="button" onclick="closeModal()" aria-label="Close modal" class="text-white/70 hover:text-white p-1 rounded-lg hover:bg-white/10 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="modal-body" class="p-6 text-sm text-slate-700 space-y-4 max-h-[70vh] overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST ==================== -->
+    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] bg-slate-900 text-white border border-white/15 rounded-xl px-4 py-2.5 shadow-2xl flex items-center gap-2 text-xs sm:text-sm font-medium max-w-[92vw]">
+        <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+        <span id="toast-message">Done!</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // ---- DATA ----
+        const notices = [
+            { title: "Admission Ongoing – Sem-I (2024-28)", color: "bg-amber-600", badge: "Phase-III Admission", points: ["Start Date: 06 July 2024", "Last Date: 20 July 2024", "Please visit the college campus with original documents for online admission verification."], note: "Bring 10th/12th Marksheets, SLC/CLC, Caste & Income Certificate (if applicable), and 2 passport-size photos." },
+            { title: "Classes Commencing – 15 July 2024", color: "bg-indigo-700", badge: "Academic Notice", points: ["SEM-I (Session 2024-28)", "SEM-II (Session 2023-27)", "SEM-IV (Session 2022-26)"], note: "Students are advised to check their department notice board for the updated timetable." },
+            { title: "Exam Form Fill Up – Generic-II", color: "bg-green-700", badge: "Session 2020-23 & 2021-24", points: ["Last Date (without fine): 14 July 2024", "Please visit the college office to complete verification.", "After 14 July 2024, a late fine of Rs 100 per day will be charged in addition to Rs 250."], note: "No forms will be accepted after the final university deadline." }
+        ];
+
+        const facultyData = [
+            { name: "Prof. GUPTESHWAR PRASAD SINGH", designation: "PRINCIPAL", subject: "POLITICAL SCIENCE", filterKey: "Political Science", qualification: "M.A. POLITICAL SCIENCE", phone: "+91-9122865898", badge: { label: "Principal", cls: "bg-amber-100 text-amber-800 border-amber-200" } },
+            { name: "Prof. Dr. DASHRATH MAHTO", designation: "ASSISTANT PROFESSOR & ADMISSION-IN-CHARGE", subject: "HINDI", filterKey: "Hindi", qualification: "M.A. PhD.", phone: "+91-8340399404", badge: { label: "Admission-in-Charge", cls: "bg-emerald-100 text-emerald-800 border-emerald-200" } },
+            { name: "Prof. B.N MAHTO", designation: "ASSISTANT PROFESSOR", subject: "ECONOMICS", filterKey: "Economics", qualification: "M.A. ECONOMICS", phone: "+91-9955778027", badge: null },
+            { name: "Prof. Dr. AJAY DUTTA", designation: "ASSISTANT PROFESSOR & CONTROLLER OF EXAMINATIONS", subject: "COMMERCE", filterKey: "Commerce", qualification: "M.Com. PhD.", phone: "+91-7209435354", badge: { label: "Controller of Exams", cls: "bg-indigo-100 text-indigo-800 border-indigo-200" } },
+            { name: "Prof. BABITA KUMARI", designation: "ASSISTANT PROFESSOR", subject: "HISTORY", filterKey: "History", qualification: "M.A. HISTORY", phone: "+91-9110100064", badge: null },
+            { name: "Prof. ANJU KUMARI", designation: "ASSISTANT PROFESSOR", subject: "ECONOMICS", filterKey: "Economics", qualification: "M.A. ECONOMICS, BEd.", phone: "+91-7870523347", badge: null },
+            { name: "Prof. DWARIKA PRASAD MAHTO", designation: "ASSISTANT PROFESSOR", subject: "ENGLISH", filterKey: "English", qualification: "M.A. ENGLISH, BEd.", phone: "+91-9631512295", badge: null }
+        ];
+
+        const staffData = [
+            { name: "Smt. SUNITA KUMARI SHASTRY", initials: "SS", designation: "HEAD CLERK", phone: "+91-7209113845", avatarCls: "bg-amber-100 text-amber-800 border-amber-200", badgeCls: "bg-amber-50 text-amber-800 border-amber-200" },
+            { name: "Smt. PUTUL SINGH", initials: "PS", designation: "CLERK", phone: "+91-9931569939", avatarCls: "bg-emerald-100 text-emerald-800 border-emerald-200", badgeCls: "bg-emerald-50 text-emerald-800 border-emerald-200" }
+        ];
+
+        // ---- SPA NAVIGATION ----
+        function navigateTo(view) {
+            document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(`view-${view}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                const isActive = btn.dataset.nav === view;
+                btn.className = `nav-link px-3 py-2 text-[13px] font-semibold rounded-xl transition-colors ${isActive ? 'bg-amber-400 text-slate-950' : 'text-white/90 hover:text-amber-300 hover:bg-white/10'}`;
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ---- MOBILE MENU ----
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('icon-open');
+        const iconClose = document.getElementById('icon-close');
+        function toggleMobileMenu() {
+            const hidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            iconOpen.classList.toggle('hidden', hidden);
+            iconClose.classList.toggle('hidden', !hidden);
+        }
+        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+
+        // ---- FACULTIES ----
+        const subjects = ["All", "Political Science", "Hindi", "Economics", "Commerce", "History", "English"];
+        let activeFilter = "All";
+        let facultyQuery = "";
+
+        function renderFacultyPills() {
+            document.getElementById('filter-pills').innerHTML = subjects.map(sub => `
+                <button type="button" onclick="activeFilter='${sub}'; renderFacultyPills(); renderFacultyCards();" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition ${sub === activeFilter ? 'bg-amber-400 text-slate-950 border-amber-300' : 'bg-white/10 text-white/85 border-white/15 hover:bg-white/20'}">${sub}</button>
+            `).join('');
+        }
+
+        function renderFacultyCards() {
+            const q = facultyQuery.trim().toLowerCase();
+            const list = facultyData.filter(f => (activeFilter === "All" || f.filterKey === activeFilter) && (!q || f.name.toLowerCase().includes(q) || f.subject.toLowerCase().includes(q) || f.designation.toLowerCase().includes(q)));
+            document.getElementById('faculty-count').textContent = `${list.length} Faculty`;
+            document.getElementById('faculty-empty').classList.toggle('hidden', list.length > 0);
+            document.getElementById('faculty-grid').innerHTML = list.map(f => `
+                <article class="card-lift bg-white rounded-2xl p-6 shadow-xl border border-slate-100 flex flex-col justify-between h-full">
+                    <div>
+                        ${f.badge ? `<span class="inline-flex px-2.5 py-0.5 mb-2.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${f.badge.cls}">${f.badge.label}</span>` : ''}
+                        <h2 class="font-display font-extrabold text-[15px] text-navy-900 leading-snug mb-3">${f.name}</h2>
+                        <dl class="space-y-2 text-[12px] text-slate-600">
+                            <div><dt class="font-bold text-slate-800 inline">Designation:</dt> <dd class="inline">${f.designation}</dd></div>
+                            <div><dt class="font-bold text-slate-800 inline">Subject:</dt> <dd class="inline">${f.subject}</dd></div>
+                            <div><dt class="font-bold text-slate-800 inline">Qualification:</dt> <dd class="inline">${f.qualification}</dd></div>
+                            <div><dt class="font-bold text-slate-800 block">Mobile &amp; WhatsApp:</dt> <dd class="text-navy-800 font-semibold">${f.phone}</dd></div>
+                        </dl>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 grid grid-cols-2 gap-2.5">
+                        <a href="tel:${f.phone}" class="text-center py-2 rounded-xl bg-slate-100 hover:bg-navy-900 text-slate-700 hover:text-white text-xs font-semibold transition">Call</a>
+                        <a href="https://wa.me/${f.phone.replace(/\D/g, '')}" target="_blank" rel="noopener" class="text-center py-2 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 text-xs font-semibold transition">WhatsApp</a>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function resetFacultyFilters() {
+            activeFilter = "All";
+            facultyQuery = "";
+            document.getElementById('faculty-search').value = "";
+            renderFacultyPills();
+            renderFacultyCards();
+        }
+        document.getElementById('faculty-search').addEventListener('input', (e) => {
+            facultyQuery = e.target.value;
+            renderFacultyCards();
+        });
+
+        // ---- NON-TEACHING ----
+        function renderStaffCards() {
+            document.getElementById('staff-grid').innerHTML = staffData.map(s => `
+                <article class="card-lift bg-white rounded-2xl p-6 sm:p-7 shadow-xl border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl border font-display font-extrabold text-base flex items-center justify-center ${s.avatarCls}">${s.initials}</div>
+                            <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border ${s.badgeCls}">${s.designation}</span>
+                        </div>
+                        <h2 class="font-display font-extrabold text-lg text-navy-900 mb-3">${s.name}</h2>
+                        <p class="text-xs text-slate-600"><strong class="text-slate-800">Mobile &amp; WhatsApp:</strong><br><span class="text-sm font-semibold text-navy-800">${s.phone}</span></p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 grid grid-cols-2 gap-3">
+                        <a href="tel:${s.phone}" class="text-center py-2.5 rounded-xl bg-slate-100 hover:bg-navy-900 text-slate-700 hover:text-white text-xs font-semibold transition">Call</a>
+                        <a href="https://wa.me/${s.phone.replace(/\D/g, '')}" target="_blank" rel="noopener" class="text-center py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 text-xs font-semibold transition">WhatsApp</a>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // ---- MODAL & TOAST ----
+        const modal = document.getElementById('app-modal');
+        function closeModal() {
+            if (modal) modal.classList.add('hidden');
+        }
+        if (modal) {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) closeModal();
+        });
+
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('toast-animate');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('toast-animate');
+            }, 2600);
+        }
+
+        function copyText(text, message) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try { document.execCommand('copy'); } catch (err) {}
+            document.body.removeChild(textarea);
+            showToast(message);
+        }
+
+        // ---- INITIALIZE ----
+        navigateTo('home');
+        renderFacultyPills();
+        renderFacultyCards();
+        renderStaffCards();
+    </script>
+</body>
+</html>

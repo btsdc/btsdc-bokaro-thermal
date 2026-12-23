@@ -88,9 +88,12 @@
                 <nav class="hidden md:flex items-center space-x-2">
                     <a href="index.html" class="px-3.5 py-2 text-sm font-semibold text-white/90 hover:text-amber-300 rounded-xl hover:bg-white/10 transition">Home</a>
                     <a href="https://bbmkuniv.in/login" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 text-sm font-semibold text-white/90 hover:text-amber-300 rounded-xl hover:bg-white/10 transition">BBMKU Portal</a>
-                    <button type="button" onclick="toggleUpdatePanel()" class="px-4 py-2 text-sm font-semibold rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 transition shadow-sm flex items-center gap-1.5">
+                    <button type="button" onclick="handleAdminAction()" class="px-4 py-2 text-sm font-semibold rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 transition shadow-sm flex items-center gap-1.5">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                         Update Admissions
+                    </button>
+                    <button id="admin-logout-btn" type="button" onclick="logoutAdmin()" class="hidden px-3.5 py-2 text-sm font-semibold rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 text-rose-200 transition">
+                        Logout
                     </button>
                 </nav>
 
@@ -103,9 +106,10 @@
 
         <!-- Mobile Menu -->
         <div id="mobile-menu" class="hidden md:hidden bg-slate-900/95 backdrop-blur-lg border-t border-white/10 px-4 pt-2 pb-4 space-y-2">
-            <a href="index.html" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-white/10">Home</a>
+            <a href="" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-white/10">Home</a>
             <a href="https://bbmkuniv.in/login" target="_blank" rel="noopener noreferrer" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-white/90 hover:bg-white/10">BBMKU Portal</a>
-            <button type="button" onclick="toggleUpdatePanel(); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-amber-400 text-slate-950">Update Admissions</button>
+            <button type="button" onclick="handleAdminAction(); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-amber-400 text-slate-950">Update Admissions</button>
+            <button id="admin-logout-btn-mobile" type="button" onclick="logoutAdmin(); toggleMobileMenu();" class="hidden w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-rose-500/20 text-rose-200">Logout Admin</button>
         </div>
     </header>
 
@@ -134,7 +138,7 @@
                         <span class="block text-white/60 uppercase tracking-wider font-semibold">Last Updated</span>
                         <span id="last-updated-label" class="font-display font-bold text-amber-300 text-sm">Today</span>
                     </div>
-                    <button type="button" onclick="toggleUpdatePanel()" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-semibold transition">
+                    <button type="button" onclick="handleAdminAction()" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-semibold transition">
                         + Add / Edit Notice
                     </button>
                 </div>
@@ -263,24 +267,53 @@
 
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Instructions / Details *</label>
-                    <textarea id="f-details" rows="3" required placeholder="Please visit the college campus with original documents for verification." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-400 outline-none resize-none"></textarea>
+                    <textarea id="f-details" rows="3" required placeholder="e.g. Visit college office with original marksheet, CLC, and Aadhaar card." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-400 outline-none resize-none"></textarea>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Apply Link (Optional)</label>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Apply / Portal Link (optional)</label>
                     <input id="f-link" type="url" placeholder="https://bbmkuniv.in/login" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-400 outline-none">
                 </div>
 
-                <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-                    <button type="button" onclick="copyJsonBackup()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
-                        Copy Data JSON
-                    </button>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="clearAllNotices()" class="px-3 py-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold transition">Clear All</button>
+                        <button type="button" onclick="copyJsonBackup()" class="px-3 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-semibold transition">Copy Data</button>
+                    </div>
                     <div class="flex items-center gap-2">
                         <button type="button" onclick="toggleUpdatePanel()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 text-xs font-semibold hover:bg-slate-50">Cancel</button>
-                        <button type="submit" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold shadow-sm transition">
-                            Save Update
-                        </button>
+                        <button type="submit" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold transition">Save Update</button>
                     </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN LOGIN MODAL ==================== -->
+    <div id="login-modal" class="hidden fixed inset-0 z-[110] flex items-center justify-center p-4 modal-backdrop bg-black/70" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full overflow-hidden">
+            <div class="px-6 py-4 bg-navy-900 text-white flex items-center justify-between">
+                <div>
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-amber-300">Protected Area</span>
+                    <h3 class="font-display font-bold text-lg">Admin Login</h3>
+                </div>
+                <button type="button" onclick="closeLoginModal()" class="text-white/70 hover:text-white p-1.5 rounded-lg hover:bg-white/10">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <form id="admin-login-form" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Admin Username</label>
+                    <input id="login-user" type="text" required placeholder="Enter username" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-400 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+                    <input id="login-pass" type="password" required placeholder="Enter password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-400 outline-none">
+                </div>
+                <p id="login-error" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">Invalid username or password.</p>
+                <div class="flex items-center justify-end gap-2 pt-1">
+                    <button type="button" onclick="closeLoginModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 text-xs font-semibold hover:bg-slate-50">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold transition">Login</button>
                 </div>
             </form>
         </div>
@@ -294,27 +327,82 @@
 
     <!-- ==================== JAVASCRIPT ==================== -->
     <script>
-        // Default Admission Updates (Easy to edit directly here in code too!)
-        let admissionUpdates = [
-            {
-                title: "UG Sem-I Admission Ongoing (Phase-III)",
-                session: "FYUGP Session 2024-28",
-                status: "Open",
-                startDate: "06 July 2024",
-                lastDate: "20 July 2024",
-                details: "Please visit the college campus with original documents for online admission verification.",
-                link: "https://bbmkuniv.in/login"
-            },
-            {
-                title: "Document Verification – Selected Candidates",
-                session: "B.A. / B.Com Honours",
-                status: "Closing Soon",
-                startDate: "10 July 2024",
-                lastDate: "22 July 2024",
-                details: "Bring 10th/12th marksheets, SLC/CLC, caste/income certificate (if applicable), and 2 passport-size photos.",
-                link: ""
+        const STORAGE_KEY = 'btsdc_admission_updates_v1';
+        const UPDATED_AT_KEY = 'btsdc_admission_updated_at_v1';
+        const ADMIN_SESSION_KEY = 'btsdc_admin_logged_in';
+
+        // Change these credentials before publishing your site
+        const ADMIN_USER = 'admin';
+        const ADMIN_PASS = 'btsdc@2026';
+
+        let isAdminLoggedIn = sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
+
+        function updateAdminUI() {
+            document.getElementById('admin-logout-btn').classList.toggle('hidden', !isAdminLoggedIn);
+            document.getElementById('admin-logout-btn-mobile').classList.toggle('hidden', !isAdminLoggedIn);
+        }
+
+        function handleAdminAction() {
+            if (!isAdminLoggedIn) {
+                openLoginModal();
+            } else {
+                toggleUpdatePanel();
             }
-        ];
+        }
+
+        function openLoginModal() {
+            document.getElementById('login-error').classList.add('hidden');
+            document.getElementById('admin-login-form').reset();
+            document.getElementById('login-modal').classList.remove('hidden');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('login-modal').classList.add('hidden');
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            sessionStorage.removeItem(ADMIN_SESSION_KEY);
+            updateAdminUI();
+            renderAdmissions();
+            showToast('Admin logged out.');
+        }
+
+        document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const user = document.getElementById('login-user').value.trim();
+            const pass = document.getElementById('login-pass').value;
+            if (user === ADMIN_USER && pass === ADMIN_PASS) {
+                isAdminLoggedIn = true;
+                sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+                closeLoginModal();
+                updateAdminUI();
+                renderAdmissions();
+                showToast('Logged in as Admin.');
+                toggleUpdatePanel();
+            } else {
+                document.getElementById('login-error').classList.remove('hidden');
+            }
+        });
+
+        function loadAdmissionUpdates() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (err) {
+                return [];
+            }
+        }
+
+        function saveAdmissionUpdates() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(admissionUpdates));
+                localStorage.setItem(UPDATED_AT_KEY, new Date().toISOString());
+            } catch (err) {}
+        }
+
+        let admissionUpdates = loadAdmissionUpdates();
 
         const statusStyles = {
             "Open": "bg-emerald-100 text-emerald-800 border-emerald-200",
@@ -324,10 +412,16 @@
         };
 
         function updateTimestamp() {
-            const now = new Date();
-            document.getElementById('last-updated-label').textContent = now.toLocaleDateString('en-IN', {
-                day: '2-digit', month: 'short', year: 'numeric'
-            });
+            let display = 'No updates yet';
+            try {
+                const savedAt = localStorage.getItem(UPDATED_AT_KEY);
+                if (savedAt && admissionUpdates.length > 0) {
+                    display = new Date(savedAt).toLocaleDateString('en-IN', {
+                        day: '2-digit', month: 'short', year: 'numeric'
+                    });
+                }
+            } catch (err) {}
+            document.getElementById('last-updated-label').textContent = display;
         }
 
         function renderAdmissions() {
@@ -339,7 +433,7 @@
                 grid.innerHTML = `
                     <div class="md:col-span-2 lg:col-span-3 bg-white rounded-2xl p-10 text-center shadow-xl">
                         <p class="font-display font-bold text-slate-900 text-lg">No admission notices posted yet</p>
-                        <button type="button" onclick="toggleUpdatePanel()" class="mt-4 px-4 py-2 rounded-xl bg-amber-500 text-white text-xs font-semibold">Add First Update</button>
+                        ${isAdminLoggedIn ? `<button type="button" onclick="toggleUpdatePanel()" class="mt-4 px-4 py-2 rounded-xl bg-amber-500 text-white text-xs font-semibold">Add First Update</button>` : `<p class="text-xs text-slate-500 mt-2">Check back soon for new admission updates.</p>`}
                     </div>
                 `;
                 return;
@@ -352,6 +446,7 @@
                             <span class="inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${statusStyles[item.status] || statusStyles['Open']}">
                                 ${item.status}
                             </span>
+                            ${isAdminLoggedIn ? `
                             <div class="flex items-center gap-1">
                                 <button type="button" onclick="editNotice(${idx})" class="p-1.5 rounded-lg text-slate-400 hover:text-amber-600 hover:bg-amber-50 transition" title="Edit">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
@@ -360,6 +455,7 @@
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                                 </button>
                             </div>
+                            ` : ''}
                         </div>
 
                         <div>
@@ -410,6 +506,7 @@
         }
 
         function editNotice(idx) {
+            if (!isAdminLoggedIn) { openLoginModal(); return; }
             const item = admissionUpdates[idx];
             document.getElementById('edit-index').value = idx;
             document.getElementById('form-heading').textContent = 'Edit Admission Update';
@@ -424,10 +521,22 @@
         }
 
         function deleteNotice(idx) {
+            if (!isAdminLoggedIn) { openLoginModal(); return; }
             admissionUpdates.splice(idx, 1);
+            saveAdmissionUpdates();
             updateTimestamp();
             renderAdmissions();
             showToast('Admission notice removed.');
+        }
+
+        function clearAllNotices() {
+            if (!isAdminLoggedIn) { openLoginModal(); return; }
+            admissionUpdates = [];
+            saveAdmissionUpdates();
+            try { localStorage.removeItem(UPDATED_AT_KEY); } catch (err) {}
+            updateTimestamp();
+            renderAdmissions();
+            showToast('All admission notices cleared.');
         }
 
         form.addEventListener('submit', (e) => {
@@ -452,6 +561,7 @@
             document.getElementById('edit-index').value = '-1';
             updateModal.classList.add('hidden');
             form.reset();
+            saveAdmissionUpdates();
             updateTimestamp();
             renderAdmissions();
         });
@@ -494,11 +604,18 @@
         updateModal.addEventListener('click', (e) => {
             if (e.target === updateModal) toggleUpdatePanel();
         });
+        document.getElementById('login-modal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('login-modal')) closeLoginModal();
+        });
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && !updateModal.classList.contains('hidden')) toggleUpdatePanel();
+            if (e.key === 'Escape') {
+                if (!updateModal.classList.contains('hidden')) toggleUpdatePanel();
+                if (!document.getElementById('login-modal').classList.contains('hidden')) closeLoginModal();
+            }
         });
 
         // Init
+        updateAdminUI();
         updateTimestamp();
         renderAdmissions();
     </script>

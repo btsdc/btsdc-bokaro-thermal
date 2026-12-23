@@ -54,17 +54,6 @@
             transform: translateY(-4px);
             box-shadow: 0 22px 38px -12px rgba(0, 0, 0, 0.38);
         }
-        .modal-backdrop {
-            backdrop-filter: blur(5px);
-            -webkit-backdrop-filter: blur(5px);
-        }
-        @keyframes toastIn {
-            from { opacity: 0; transform: translate(-50%, 16px); }
-            to { opacity: 1; transform: translate(-50%, 0); }
-        }
-        .toast-animate {
-            animation: toastIn 0.25s ease-out forwards;
-        }
     </style>
 </head>
 <body class="bg-slate-950 text-slate-800 antialiased overflow-x-hidden flex flex-col min-h-screen">
@@ -87,14 +76,9 @@
                 <!-- Desktop Navigation -->
                 <nav class="hidden md:flex items-center space-x-2">
                     <a href="index.html" class="px-3.5 py-2 text-sm font-semibold text-white/90 hover:text-amber-300 rounded-xl hover:bg-white/10 transition">Home</a>
-                    <a href="https://bbmkuniv.in/login" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 text-sm font-semibold text-white/90 hover:text-amber-300 rounded-xl hover:bg-white/10 transition">BBMKU Portal</a>
-                    <button type="button" onclick="handleAdminAction()" class="px-4 py-2 text-sm font-semibold rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 transition shadow-sm flex items-center gap-1.5">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-                        Update Admissions
-                    </button>
-                    <button id="admin-logout-btn" type="button" onclick="logoutAdmin()" class="hidden px-3.5 py-2 text-sm font-semibold rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 text-rose-200 transition">
-                        Logout
-                    </button>
+                    <a href="https://bbmkuniv.in/login" target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-sm font-semibold rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 transition shadow-sm">
+                        BBMKU Portal
+                    </a>
                 </nav>
 
                 <!-- Mobile Menu Toggle -->
@@ -107,9 +91,7 @@
         <!-- Mobile Menu -->
         <div id="mobile-menu" class="hidden md:hidden bg-slate-900/95 backdrop-blur-lg border-t border-white/10 px-4 pt-2 pb-4 space-y-2">
             <a href="index.html" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-white/10">Home</a>
-            <a href="https://bbmkuniv.in/login" target="_blank" rel="noopener noreferrer" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-white/90 hover:bg-white/10">BBMKU Portal</a>
-            <button type="button" onclick="handleAdminAction(); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-amber-400 text-slate-950">Update Admissions</button>
-            <button id="admin-logout-btn-mobile" type="button" onclick="logoutAdmin(); toggleMobileMenu();" class="hidden w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-rose-500/20 text-rose-200">Logout Admin</button>
+            <a href="https://bbmkuniv.in/login" target="_blank" rel="noopener noreferrer" class="block px-4 py-2.5 rounded-xl text-sm font-semibold bg-amber-400 text-slate-950">BBMKU Portal</a>
         </div>
     </header>
 
@@ -132,15 +114,12 @@
                     </p>
                 </div>
 
-                <!-- Last Updated Badge & Quick Action -->
-                <div class="bg-black/35 backdrop-blur-md border border-white/15 rounded-2xl p-4 flex flex-wrap items-center gap-4">
+                <!-- Last Updated Badge -->
+                <div class="bg-black/35 backdrop-blur-md border border-white/15 rounded-2xl p-4">
                     <div class="text-xs">
                         <span class="block text-white/60 uppercase tracking-wider font-semibold">Last Updated</span>
-                        <span id="last-updated-label" class="font-display font-bold text-amber-300 text-sm">Today</span>
+                        <span id="last-updated-label" class="font-display font-bold text-amber-300 text-sm">—</span>
                     </div>
-                    <button type="button" onclick="handleAdminAction()" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-semibold transition">
-                        + Add / Edit Notice
-                    </button>
                 </div>
             </div>
 
@@ -155,7 +134,7 @@
                 </div>
 
                 <div id="admission-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Rendered dynamically via JS -->
+                    <!-- Rendered automatically from admissionUpdates array in code -->
                 </div>
             </section>
 
@@ -217,262 +196,36 @@
         </div>
     </footer>
 
-    <!-- ==================== UPDATE / MANAGE ADMISSIONS MODAL ==================== -->
-    <div id="update-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 modal-backdrop bg-black/70" role="dialog" aria-modal="true">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full overflow-hidden">
-            <div class="px-6 py-4 bg-navy-900 text-white flex items-center justify-between">
-                <div>
-                    <span class="block text-[10px] font-bold uppercase tracking-wider text-amber-300">Admin Quick Editor</span>
-                    <h3 id="form-heading" class="font-display font-bold text-lg">Add New Admission Update</h3>
-                </div>
-                <button type="button" onclick="toggleUpdatePanel()" class="text-white/70 hover:text-white p-1.5 rounded-lg hover:bg-white/10">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
+    <!-- ==================== EDIT ADMISSIONS HERE (CODE-ONLY) ==================== -->
+    <script>
+        /* =====================================================================
+           HOW TO UPDATE ADMISSIONS (3 EASY STEPS):
+           1. Change LAST_UPDATED_DATE below to today's date.
+           2. Add, edit, or delete objects inside the `admissionUpdates` list.
+              - Status choices: "Open" | "Closing Soon" | "Closed" | "Upcoming"
+              - Leave `link: ""` if there is no online portal link.
+           3. Save this file and re-upload it to your host (e.g., Netlify).
+           ===================================================================== */
 
-            <form id="admission-form" class="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
-                <input type="hidden" id="edit-index" value="-1">
+        // STEP 1: Update this date
+        const LAST_UPDATED_DATE = "23 Dec 2026";
 
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Admission Title / Phase *</label>
-                    <input id="f-title" type="text" required placeholder="e.g. Sem-I Admission Ongoing (Phase-IV)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-400 outline-none">
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Session / Course *</label>
-                        <input id="f-session" type="text" required placeholder="e.g. FYUGP 2026-30" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-400 outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Status Badge</label>
-                        <select id="f-status" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-amber-400 outline-none">
-                            <option value="Open">Open</option>
-                            <option value="Closing Soon">Closing Soon</option>
-                            <option value="Closed">Closed</option>
-                            <option value="Upcoming">Upcoming</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Start Date</label>
-                        <input id="f-start" type="text" placeholder="e.g. 05 Jan 2027" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-400 outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Last Date</label>
-                        <input id="f-end" type="text" placeholder="e.g. 20 Jan 2027" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-400 outline-none">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Instructions / Details *</label>
-                    <textarea id="f-details" rows="3" required placeholder="e.g. Visit college office with original marksheet, CLC, and Aadhaar card." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-400 outline-none resize-none"></textarea>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Apply / Portal Link (optional)</label>
-                    <input id="f-link" type="url" placeholder="https://bbmkuniv.in/login" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-400 outline-none">
-                </div>
-
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
-                    <div class="flex items-center gap-2">
-                        <button type="button" onclick="clearAllNotices()" class="px-3 py-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold transition">Clear All</button>
-                        <button type="button" onclick="copyJsonBackup()" class="px-3 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-semibold transition">Copy Data</button>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <button type="button" onclick="toggleUpdatePanel()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 text-xs font-semibold hover:bg-slate-50">Cancel</button>
-                        <button type="submit" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold transition">Save Update</button>
-                    </div>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ==================== ADMIN LOGIN MODAL ==================== -->
-    <div id="login-modal" class="hidden fixed inset-0 z-[110] flex items-center justify-center p-4 modal-backdrop bg-black/70" role="dialog" aria-modal="true">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full overflow-hidden">
-            <div class="px-6 py-4 bg-navy-900 text-white flex items-center justify-between">
-                <div>
-                    <span class="block text-[10px] font-bold uppercase tracking-wider text-amber-300">Protected Area</span>
-                    <h3 class="font-display font-bold text-lg">Admin Login</h3>
-                </div>
-                <button type="button" onclick="closeLoginModal()" class="text-white/70 hover:text-white p-1.5 rounded-lg hover:bg-white/10">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-            <form id="admin-login-form" class="p-6 space-y-4">
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Admin Username</label>
-                    <input id="login-user" type="text" required placeholder="Enter username" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-400 outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
-                    <input id="login-pass" type="password" required placeholder="Enter password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-400 outline-none">
-                </div>
-                <p id="login-error" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">Invalid username or password.</p>
-                <div class="flex items-center justify-end gap-2 pt-1">
-                    <button type="button" onclick="closeLoginModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 text-xs font-semibold hover:bg-slate-50">Cancel</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold transition">Login</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Toast Notification -->
-    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] bg-slate-900 text-white border border-white/15 rounded-xl px-4 py-2.5 shadow-2xl flex items-center gap-2 text-xs sm:text-sm font-medium">
-        <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-        <span id="toast-message">Updated!</span>
-    </div>
-
-    <!-- ==================== JAVASCRIPT ==================== -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        const STORAGE_KEY = 'btsdc_admission_updates_v1';
-        const UPDATED_AT_KEY = 'btsdc_admission_updated_at_v1';
-        const ADMIN_SESSION_KEY = 'btsdc_admin_logged_in';
-
-        // Change these credentials before publishing your site
-        const ADMIN_USER = 'admin';
-        const ADMIN_PASS = 'btsdc@2026';
-
-        // Shared cloud storage setup (syncs across all devices)
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
-        let db = null;
-        let auth = null;
-        let currentUser = null;
-        let admissionsDocRef = null;
-
-        let isAdminLoggedIn = sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
-
-        function updateAdminUI() {
-            document.getElementById('admin-logout-btn').classList.toggle('hidden', !isAdminLoggedIn);
-            document.getElementById('admin-logout-btn-mobile').classList.toggle('hidden', !isAdminLoggedIn);
-        }
-
-        function handleAdminAction() {
-            if (!isAdminLoggedIn) {
-                openLoginModal();
-            } else {
-                toggleUpdatePanel();
+        // STEP 2: Edit your admission notices here
+        const admissionUpdates = [
+            {
+                title: "Sem-I Admission Ongoing (Phase-I)",
+                session: "FYUGP 2026-30",
+                status: "Open",
+                startDate: "23 Dec 2026",
+                lastDate: "15 Jan 2027",
+                details: "Visit the college office during evening hours with your original 10th/12th marksheet, CLC, Aadhaar card, and 2 passport-size photos for document verification.",
+                link: "https://bbmkuniv.in/login"
             }
-        }
+        ];
 
-        function openLoginModal() {
-            document.getElementById('login-error').classList.add('hidden');
-            document.getElementById('admin-login-form').reset();
-            document.getElementById('login-modal').classList.remove('hidden');
-        }
-
-        function closeLoginModal() {
-            document.getElementById('login-modal').classList.add('hidden');
-        }
-
-        function logoutAdmin() {
-            isAdminLoggedIn = false;
-            sessionStorage.removeItem(ADMIN_SESSION_KEY);
-            updateAdminUI();
-            renderAdmissions();
-            showToast('Admin logged out.');
-        }
-
-        document.getElementById('admin-login-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const user = document.getElementById('login-user').value.trim();
-            const pass = document.getElementById('login-pass').value;
-            if (user === ADMIN_USER && pass === ADMIN_PASS) {
-                isAdminLoggedIn = true;
-                sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
-                closeLoginModal();
-                updateAdminUI();
-                renderAdmissions();
-                showToast('Logged in as Admin.');
-                toggleUpdatePanel();
-            } else {
-                document.getElementById('login-error').classList.remove('hidden');
-            }
-        });
-
-        function loadAdmissionUpdates() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                const parsed = raw ? JSON.parse(raw) : [];
-                return Array.isArray(parsed) ? parsed : [];
-            } catch (err) {
-                return [];
-            }
-        }
-
-        async function saveAdmissionUpdates() {
-            const updatedAt = new Date().toISOString();
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(admissionUpdates));
-                localStorage.setItem(UPDATED_AT_KEY, updatedAt);
-            } catch (err) {}
-
-            if (db && currentUser && admissionsDocRef) {
-                try {
-                    await setDoc(admissionsDocRef, {
-                        updates: admissionUpdates,
-                        updatedAt: admissionUpdates.length > 0 ? updatedAt : ''
-                    });
-                } catch (err) {
-                    console.error('Cloud save error:', err);
-                    showToast('Saved locally. Cloud sync failed.');
-                }
-            }
-        }
-
-        let admissionUpdates = loadAdmissionUpdates();
-
-        async function initCloudSync() {
-            if (!firebaseConfig) return;
-            try {
-                const app = initializeApp(firebaseConfig);
-                auth = getAuth(app);
-                db = getFirestore(app);
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
-                    currentUser = cred.user;
-                } else {
-                    const cred = await signInAnonymously(auth);
-                    currentUser = cred.user;
-                }
-
-                if (!currentUser) return;
-
-                admissionsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'admissions', 'current');
-
-                onSnapshot(admissionsDocRef, (snapshot) => {
-                    if (snapshot.exists()) {
-                        const data = snapshot.data();
-                        admissionUpdates = Array.isArray(data.updates) ? data.updates : [];
-                        try {
-                            localStorage.setItem(STORAGE_KEY, JSON.stringify(admissionUpdates));
-                            if (data.updatedAt) {
-                                localStorage.setItem(UPDATED_AT_KEY, data.updatedAt);
-                            } else {
-                                localStorage.removeItem(UPDATED_AT_KEY);
-                            }
-                        } catch (err) {}
-                    } else {
-                        admissionUpdates = [];
-                    }
-                    updateTimestamp();
-                    renderAdmissions();
-                }, (error) => {
-                    console.error('Cloud sync listener error:', error);
-                });
-            } catch (err) {
-                console.error('Cloud initialization error:', err);
-            }
-        }
-
+        /* =====================================================================
+           DO NOT EDIT BELOW THIS LINE (Display Logic)
+           ===================================================================== */
         const statusStyles = {
             "Open": "bg-emerald-100 text-emerald-800 border-emerald-200",
             "Closing Soon": "bg-amber-100 text-amber-800 border-amber-200",
@@ -480,51 +233,31 @@
             "Upcoming": "bg-indigo-100 text-indigo-800 border-indigo-200"
         };
 
-        function updateTimestamp() {
-            let display = 'No updates yet';
-            try {
-                const savedAt = localStorage.getItem(UPDATED_AT_KEY);
-                if (savedAt && admissionUpdates.length > 0) {
-                    display = new Date(savedAt).toLocaleDateString('en-IN', {
-                        day: '2-digit', month: 'short', year: 'numeric'
-                    });
-                }
-            } catch (err) {}
-            document.getElementById('last-updated-label').textContent = display;
-        }
-
         function renderAdmissions() {
             const grid = document.getElementById('admission-grid');
             const countEl = document.getElementById('notice-count');
+            const updatedEl = document.getElementById('last-updated-label');
+
+            updatedEl.textContent = admissionUpdates.length > 0 ? LAST_UPDATED_DATE : 'No updates yet';
             countEl.textContent = `${admissionUpdates.length} ${admissionUpdates.length === 1 ? 'Notice' : 'Notices'}`;
 
             if (admissionUpdates.length === 0) {
                 grid.innerHTML = `
                     <div class="md:col-span-2 lg:col-span-3 bg-white rounded-2xl p-10 text-center shadow-xl">
                         <p class="font-display font-bold text-slate-900 text-lg">No admission notices posted yet</p>
-                        ${isAdminLoggedIn ? `<button type="button" onclick="toggleUpdatePanel()" class="mt-4 px-4 py-2 rounded-xl bg-amber-500 text-white text-xs font-semibold">Add First Update</button>` : `<p class="text-xs text-slate-500 mt-2">Check back soon for new admission updates.</p>`}
+                        <p class="text-xs text-slate-500 mt-2">Check back soon for new admission updates.</p>
                     </div>
                 `;
                 return;
             }
 
-            grid.innerHTML = admissionUpdates.map((item, idx) => `
+            grid.innerHTML = admissionUpdates.map(item => `
                 <article class="card-lift bg-white rounded-2xl overflow-hidden shadow-xl border border-slate-100 flex flex-col justify-between">
                     <div class="p-6 space-y-4">
                         <div class="flex items-start justify-between gap-2">
                             <span class="inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${statusStyles[item.status] || statusStyles['Open']}">
                                 ${item.status}
                             </span>
-                            ${isAdminLoggedIn ? `
-                            <div class="flex items-center gap-1">
-                                <button type="button" onclick="editNotice(${idx})" class="p-1.5 rounded-lg text-slate-400 hover:text-amber-600 hover:bg-amber-50 transition" title="Edit">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-                                </button>
-                                <button type="button" onclick="deleteNotice(${idx})" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Delete">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                                </button>
-                            </div>
-                            ` : ''}
                         </div>
 
                         <div>
@@ -558,147 +291,13 @@
             `).join('');
         }
 
-        // Modal controls
-        const updateModal = document.getElementById('update-modal');
-        const form = document.getElementById('admission-form');
-
-        function toggleUpdatePanel() {
-            const isHidden = updateModal.classList.contains('hidden');
-            updateModal.classList.toggle('hidden');
-            if (isHidden && document.getElementById('edit-index').value === '-1') {
-                document.getElementById('form-heading').textContent = 'Add New Admission Update';
-                form.reset();
-            }
-            if (!isHidden) {
-                document.getElementById('edit-index').value = '-1';
-            }
-        }
-
-        function editNotice(idx) {
-            if (!isAdminLoggedIn) { openLoginModal(); return; }
-            const item = admissionUpdates[idx];
-            document.getElementById('edit-index').value = idx;
-            document.getElementById('form-heading').textContent = 'Edit Admission Update';
-            document.getElementById('f-title').value = item.title;
-            document.getElementById('f-session').value = item.session;
-            document.getElementById('f-status').value = item.status;
-            document.getElementById('f-start').value = item.startDate;
-            document.getElementById('f-end').value = item.lastDate;
-            document.getElementById('f-details').value = item.details;
-            document.getElementById('f-link').value = item.link;
-            updateModal.classList.remove('hidden');
-        }
-
-        function deleteNotice(idx) {
-            if (!isAdminLoggedIn) { openLoginModal(); return; }
-            admissionUpdates.splice(idx, 1);
-            saveAdmissionUpdates();
-            updateTimestamp();
-            renderAdmissions();
-            showToast('Admission notice removed.');
-        }
-
-        function clearAllNotices() {
-            if (!isAdminLoggedIn) { openLoginModal(); return; }
-            admissionUpdates = [];
-            saveAdmissionUpdates();
-            try { localStorage.removeItem(UPDATED_AT_KEY); } catch (err) {}
-            updateTimestamp();
-            renderAdmissions();
-            showToast('All admission notices cleared.');
-        }
-
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const entry = {
-                title: document.getElementById('f-title').value.trim(),
-                session: document.getElementById('f-session').value.trim(),
-                status: document.getElementById('f-status').value,
-                startDate: document.getElementById('f-start').value.trim(),
-                lastDate: document.getElementById('f-end').value.trim(),
-                details: document.getElementById('f-details').value.trim(),
-                link: document.getElementById('f-link').value.trim()
-            };
-            const idx = parseInt(document.getElementById('edit-index').value, 10);
-            if (idx >= 0) {
-                admissionUpdates[idx] = entry;
-                showToast('Admission notice updated!');
-            } else {
-                admissionUpdates.unshift(entry);
-                showToast('New admission notice added!');
-            }
-            document.getElementById('edit-index').value = '-1';
-            updateModal.classList.add('hidden');
-            form.reset();
-            saveAdmissionUpdates();
-            updateTimestamp();
-            renderAdmissions();
-        });
-
-        function copyJsonBackup() {
-            const text = JSON.stringify(admissionUpdates, null, 2);
-            const textarea = document.createElement('textarea');
-            textarea.value = text;
-            textarea.style.position = 'fixed';
-            textarea.style.opacity = '0';
-            document.body.appendChild(textarea);
-            textarea.select();
-            try { document.execCommand('copy'); } catch (err) {}
-            document.body.removeChild(textarea);
-            showToast('Admission data copied! Paste into admissionUpdates to save permanently.');
-        }
-
-        // Toast helper
-        let toastTimer = null;
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-message').textContent = msg;
-            toast.classList.remove('hidden');
-            toast.classList.add('toast-animate');
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.add('hidden');
-                toast.classList.remove('toast-animate');
-            }, 3000);
-        }
-
         // Mobile menu toggle
         const mobileMenu = document.getElementById('mobile-menu');
-        function toggleMobileMenu() {
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
             mobileMenu.classList.toggle('hidden');
-        }
-        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
-
-        // Close modal on backdrop or Escape
-        updateModal.addEventListener('click', (e) => {
-            if (e.target === updateModal) toggleUpdatePanel();
-        });
-        document.getElementById('login-modal').addEventListener('click', (e) => {
-            if (e.target === document.getElementById('login-modal')) closeLoginModal();
-        });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                if (!updateModal.classList.contains('hidden')) toggleUpdatePanel();
-                if (!document.getElementById('login-modal').classList.contains('hidden')) closeLoginModal();
-            }
         });
 
-        // Expose functions used by inline onclick handlers inside ES module
-        window.handleAdminAction = handleAdminAction;
-        window.logoutAdmin = logoutAdmin;
-        window.closeLoginModal = closeLoginModal;
-        window.toggleUpdatePanel = toggleUpdatePanel;
-        window.editNotice = editNotice;
-        window.deleteNotice = deleteNotice;
-        window.clearAllNotices = clearAllNotices;
-        window.copyJsonBackup = copyJsonBackup;
-        window.toggleMobileMenu = toggleMobileMenu;
-
-        // Init
-        updateAdminUI();
-        updateTimestamp();
         renderAdmissions();
-        initCloudSync();
     </script>
 </body>
 </html>

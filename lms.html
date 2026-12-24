@@ -277,6 +277,7 @@
                         </button>
                     </form>
 
+
                 </div>
 
                 <!-- Principal Dashboard -->
@@ -415,9 +416,12 @@
                     <h3 id="modal-file-title" class="font-display font-bold text-sm text-navy-900">Attachment Preview</h3>
                     <p id="modal-file-sub" class="text-[11px] text-slate-500"></p>
                 </div>
-                <button type="button" onclick="closePreviewModal()" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
+                <div class="flex items-center gap-2">
+                    <a id="modal-open-tab" href="#" target="_blank" class="hidden px-3 py-1.5 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold hover:bg-amber-200">Open in New Tab</a>
+                    <button type="button" onclick="closePreviewModal()" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
             </div>
             <div id="modal-file-body" class="p-4 overflow-auto flex-1 bg-slate-50 flex items-center justify-center min-h-[300px]">
                 <!-- Dynamic preview -->
@@ -430,8 +434,8 @@
 
     <!-- ==================== APPLICATION SCRIPT ==================== -->
     <script>
-        // ===== FIREBASE REALTIME DATABASE URL =====
-        const FIREBASE_DB_URL = 'https://btsdc-leave-system-5acd7-default-rtdb.asia-southeast1.firebasedatabase.app';
+        // ===== GOOGLE APPS SCRIPT WEB APP URL =====
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwFyQj6PDBEzGDe6gWVJqE1bsR7OiXISh8g1yROTpGMMBUm9YrULvF2J0dppgxq9uk7/exec';
 
         const DEFAULT_LOGO = 'logo.png';
         const DEFAULT_BG = 'BG1.jpg';
@@ -461,8 +465,7 @@
         let searchQuery = '';
         let selectedFileData = null;
 
-        const cleanDbUrl = FIREBASE_DB_URL.replace(/\/+$/, '');
-        const isCloudEnabled = Boolean(cleanDbUrl);
+        const isSheetsEnabled = Boolean(GOOGLE_SCRIPT_URL.trim());
 
         document.addEventListener('DOMContentLoaded', async () => {
             document.getElementById('year').textContent = new Date().getFullYear();
@@ -477,9 +480,9 @@
             await refreshAllData(false);
             checkPrincipalSession();
 
-            // Auto-sync every 20 seconds when using Cloud DB
-            if (isCloudEnabled) {
-                setInterval(() => refreshAllData(false), 20000);
+            // Auto-sync every 25 seconds when connected to Google Sheets
+            if (isSheetsEnabled) {
+                setInterval(() => refreshAllData(false), 25000);
             }
 
             document.getElementById('admin-search').addEventListener('input', (e) => {
@@ -491,18 +494,18 @@
         function updateSyncIndicator() {
             const dot = document.getElementById('sync-dot');
             const label = document.getElementById('sync-label');
-            if (isCloudEnabled) {
-                dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
-                label.textContent = 'BTSDC Digital Office • Cloud Sync Active';
+            if (isSheetsEnabled) {
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+                label.textContent = 'BTSDC Digital Office • Checking Google Sheets...';
             } else {
                 dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-                label.textContent = 'BTSDC Digital Office • Local Mode (Add Firebase URL to sync)';
+                label.textContent = 'BTSDC Digital Office • Local Mode (Paste Google Script URL)';
             }
         }
 
-        // ===== CLOUD + LOCAL STORAGE LAYER =====
+        // ===== GOOGLE SHEETS + LOCAL STORAGE LAYER =====
         async function fetchApplications() {
-            if (!isCloudEnabled) {
+            if (!isSheetsEnabled) {
                 try {
                     return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
                 } catch {
@@ -511,49 +514,85 @@
             }
 
             try {
-                const res = await fetch(`${cleanDbUrl}/applications.json`);
-                if (!res.ok) throw new Error('Failed to fetch');
-                const data = await res.json();
-                if (!data) return [];
-                return Object.values(data).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                const res = await fetch(GOOGLE_SCRIPT_URL);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+                let json;
+                try {
+                    json = await res.json();
+                } catch {
+                    throw new Error('The Web App did not return JSON. Check that the deployed URL ends in /exec and the deployment is accessible to anyone.');
+                }
+                if (!json.ok) throw new Error(json.error || 'Fetch failed');
+                document.getElementById('sync-dot').className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+                document.getElementById('sync-label').textContent = 'BTSDC Digital Office • Google Sheets Connected';
+                return Array.isArray(json.data) ? json.data : [];
             } catch (err) {
-                showToast('Could not connect to cloud database.');
+                document.getElementById('sync-dot').className = 'w-2 h-2 rounded-full bg-rose-400';
+                document.getElementById('sync-label').textContent = 'BTSDC Digital Office • Google Sheets Unavailable';
+                const detail = err instanceof TypeError
+                    ? 'Network/CORS error. Check internet access and redeploy the Apps Script as a Web App accessible to anyone.'
+                    : err.message;
+                showToast(`Could not connect to Google Sheets: ${detail}`);
                 return applicationsCache;
             }
         }
 
-        async function saveApplicationToDb(app) {
-            if (!isCloudEnabled) {
+        async function createApplicationInDb(app) {
+            if (!isSheetsEnabled) {
                 const apps = await fetchApplications();
-                const idx = apps.findIndex(a => a.id === app.id);
-                if (idx >= 0) apps[idx] = app;
-                else apps.unshift(app);
+                apps.unshift(app);
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(apps));
                 applicationsCache = apps;
                 return;
             }
 
-            const res = await fetch(`${cleanDbUrl}/applications/${encodeURIComponent(app.id)}.json`, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(app)
+            const res = await fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action: 'create', app })
             });
-            if (!res.ok) throw new Error('Cloud save failed');
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const json = await res.json();
+            if (!json.ok) throw new Error(json.error || 'Save failed');
+            await refreshAllData(false);
+        }
+
+        async function updateApplicationInDb(id, status, remarks) {
+            if (!isSheetsEnabled) {
+                const apps = applicationsCache.map(a => a.id === id ? { ...a, status, remarks } : a);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(apps));
+                applicationsCache = apps;
+                return;
+            }
+
+            const res = await fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action: 'update', id, status, remarks })
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const json = await res.json();
+            if (!json.ok) throw new Error(json.error || 'Update failed');
             await refreshAllData(false);
         }
 
         async function deleteApplicationFromDb(id) {
-            if (!isCloudEnabled) {
+            if (!isSheetsEnabled) {
                 const apps = applicationsCache.filter(a => a.id !== id);
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(apps));
                 applicationsCache = apps;
                 return;
             }
 
-            const res = await fetch(`${cleanDbUrl}/applications/${encodeURIComponent(id)}.json`, {
-                method: 'DELETE'
+            const res = await fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action: 'delete', id })
             });
-            if (!res.ok) throw new Error('Cloud delete failed');
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const json = await res.json();
+            if (!json.ok) throw new Error(json.error || 'Delete failed');
             await refreshAllData(false);
         }
 
@@ -563,7 +602,7 @@
             if (sessionStorage.getItem(SESSION_KEY) === 'true') {
                 renderPrincipalDashboard();
             }
-            if (showMessage) showToast('Applications synced!');
+            if (showMessage) showToast('Synced with Google Sheets!');
         }
 
         // ===== AUTO-CALCULATE LEAVE DAYS =====
@@ -725,11 +764,11 @@
         // ===== FILE UPLOAD =====
         function setupFileUpload() {
             const fileInput = document.getElementById('leave-file');
+            const dropZone = document.getElementById('drop-zone');
             const labelText = document.getElementById('file-label-text');
             const errorText = document.getElementById('file-error');
 
-            fileInput.addEventListener('change', () => {
-                const file = fileInput.files[0];
+            const processFile = (file) => {
                 errorText.classList.add('hidden');
                 selectedFileData = null;
 
@@ -765,6 +804,21 @@
                     labelText.textContent = `Selected: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
                 };
                 reader.readAsDataURL(file);
+            };
+
+            fileInput.addEventListener('change', () => processFile(fileInput.files[0]));
+
+            dropZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropZone.classList.add('bg-amber-50', 'border-amber-400');
+            });
+            dropZone.addEventListener('dragleave', () => {
+                dropZone.classList.remove('bg-amber-50', 'border-amber-400');
+            });
+            dropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('bg-amber-50', 'border-amber-400');
+                processFile(e.dataTransfer.files[0]);
             });
         }
 
@@ -789,7 +843,7 @@
 
                 const submitBtn = document.getElementById('submit-btn');
                 submitBtn.disabled = true;
-                submitBtn.querySelector('span').textContent = 'Submitting...';
+                submitBtn.querySelector('span').textContent = 'Uploading to Google Sheets...';
 
                 const newApp = {
                     id: 'BTSDC-' + Date.now().toString().slice(-6),
@@ -810,7 +864,7 @@
                 };
 
                 try {
-                    await saveApplicationToDb(newApp);
+                    await createApplicationInDb(newApp);
                     e.target.reset();
                     selectedFileData = null;
                     document.getElementById('file-label-text').textContent = 'Click to choose file or drag & drop';
@@ -819,7 +873,7 @@
                     renderFacultyHistory();
                     showToast(`Application ${newApp.id} submitted successfully!`);
                 } catch {
-                    showToast('Failed to submit application. Please check your connection.');
+                    showToast('Failed to submit. Check your Google Script URL & deployment settings.');
                 } finally {
                     submitBtn.disabled = false;
                     submitBtn.querySelector('span').textContent = 'Submit Application to Principal';
@@ -923,12 +977,12 @@
 
         function getFilteredApplications() {
             return applicationsCache.filter(app => {
-                const matchesStatus = currentFilter === 'All' || app.status === currentFilter;
-                const matchesSearch = !searchQuery ||
-                    app.facultyName.toLowerCase().includes(searchQuery) ||
-                    app.department.toLowerCase().includes(searchQuery) ||
-                    app.leaveType.toLowerCase().includes(searchQuery) ||
-                    app.id.toLowerCase().includes(searchQuery);
+                const status = String(app.status || 'Pending');
+                const matchesStatus = currentFilter === 'All' || status === currentFilter;
+                const searchable = [app.facultyName, app.department, app.leaveType, app.id]
+                    .map(value => String(value || '').toLowerCase())
+                    .join(' ');
+                const matchesSearch = !searchQuery || searchable.includes(searchQuery);
                 return matchesStatus && matchesSearch;
             });
         }
@@ -998,18 +1052,11 @@
         }
 
         async function updateStatus(id, newStatus) {
-            const app = applicationsCache.find(a => a.id === id);
-            if (!app) return;
-
             const remarkInput = document.getElementById(`remark-${id}`);
-            const updated = {
-                ...app,
-                status: newStatus,
-                remarks: remarkInput ? remarkInput.value.trim() : ''
-            };
+            const remarks = remarkInput ? remarkInput.value.trim() : '';
 
             try {
-                await saveApplicationToDb(updated);
+                await updateApplicationInDb(id, newStatus, remarks);
                 renderPrincipalDashboard();
                 showToast(`Application ${id} marked as ${newStatus}.`);
             } catch {
@@ -1073,19 +1120,32 @@
             return `mailto:${encodeURIComponent(app.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         }
 
-        // ===== ATTACHMENT PREVIEW =====
+        // ===== ATTACHMENT PREVIEW (Supports Google Drive & Local Data URLs) =====
         function openPreviewModal(id) {
             const app = applicationsCache.find(a => a.id === id);
             if (!app || !app.file) return;
 
-            document.getElementById('modal-file-title').textContent = app.file.name;
+            document.getElementById('modal-file-title').textContent = app.file.name || 'Attachment';
             document.getElementById('modal-file-sub').textContent = `${app.facultyName} • ${app.leaveType}`;
-            const body = document.getElementById('modal-file-body');
 
-            if (app.file.type === 'application/pdf') {
-                body.innerHTML = `<iframe src="${app.file.dataUrl}" class="w-full h-[65vh] rounded-lg border border-slate-200"></iframe>`;
+            const body = document.getElementById('modal-file-body');
+            const openTabBtn = document.getElementById('modal-open-tab');
+
+            if (app.file.driveId) {
+                const previewUrl = `https://drive.google.com/file/d/${app.file.driveId}/preview`;
+                body.innerHTML = `<iframe src="${previewUrl}" class="w-full h-[65vh] rounded-lg border border-slate-200" allow="autoplay"></iframe>`;
+                openTabBtn.href = app.file.url || previewUrl;
+                openTabBtn.classList.remove('hidden');
+            } else if (app.file.dataUrl) {
+                openTabBtn.classList.add('hidden');
+                if (app.file.type === 'application/pdf') {
+                    body.innerHTML = `<iframe src="${app.file.dataUrl}" class="w-full h-[65vh] rounded-lg border border-slate-200"></iframe>`;
+                } else {
+                    body.innerHTML = `<img src="${app.file.dataUrl}" alt="Leave Application" class="max-h-[65vh] rounded-lg shadow-md object-contain">`;
+                }
             } else {
-                body.innerHTML = `<img src="${app.file.dataUrl}" alt="Leave Application" class="max-h-[65vh] rounded-lg shadow-md object-contain">`;
+                openTabBtn.classList.add('hidden');
+                body.innerHTML = `<p class="text-xs text-slate-500">No attachment available.</p>`;
             }
 
             document.getElementById('preview-modal').classList.remove('hidden');

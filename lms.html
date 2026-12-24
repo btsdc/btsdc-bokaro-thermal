@@ -50,13 +50,6 @@
         @media (max-width: 1024px) {
             .campus-bg { background-attachment: scroll; }
         }
-        .card-lift {
-            transition: transform 0.22s ease, box-shadow 0.22s ease;
-        }
-        .card-lift:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 18px 32px -10px rgba(0, 0, 0, 0.35);
-        }
         .modal-backdrop {
             backdrop-filter: blur(5px);
             -webkit-backdrop-filter: blur(5px);
@@ -76,7 +69,6 @@
     <header class="fixed top-0 left-0 right-0 z-50 bg-black/30 backdrop-blur-md border-b border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
-                <!-- College Crest -->
                 <a href="index.html" class="flex items-center gap-3 group focus:outline-none">
                     <div class="bg-white rounded-xl p-1.5 shadow-lg shadow-black/25 group-hover:scale-105 transition-transform">
                         <img id="site-logo" src="logo.png" alt="BTSDC Logo" onerror="this.src='https://placehold.co/44x44/0f1b3d/ffffff?text=BTSDC'" class="w-11 h-11 object-contain">
@@ -87,7 +79,6 @@
                     </div>
                 </a>
 
-                <!-- Desktop Navigation -->
                 <nav class="hidden md:flex items-center space-x-2">
                     <a href="index.html" class="px-3.5 py-2 text-sm font-semibold text-white/90 hover:text-amber-300 rounded-xl hover:bg-white/10 transition">Home</a>
                     <button type="button" onclick="switchTab('faculty')" id="nav-faculty-btn" class="px-4 py-2 text-sm font-semibold rounded-xl bg-amber-400 text-slate-950 transition shadow-sm">
@@ -96,21 +87,18 @@
                     <button type="button" onclick="switchTab('principal')" id="nav-principal-btn" class="px-4 py-2 text-sm font-semibold rounded-xl text-white border border-white/20 hover:bg-white/10 transition">
                         Principal Admin
                     </button>
-
                 </nav>
 
-                <!-- Mobile Menu Toggle -->
                 <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden p-2 rounded-xl text-white hover:bg-white/15">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                 </button>
             </div>
         </div>
 
-        <!-- Mobile Menu -->
         <div id="mobile-menu" class="hidden md:hidden bg-slate-900/95 backdrop-blur-lg border-t border-white/10 px-4 pt-2 pb-4 space-y-2">
-            <a href="btsdc-website.html" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-white/10">Home</a>
-            <button type="button" onclick="switchTab('faculty'); toggleMobileMenu();" id="mob-faculty-btn" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-amber-400 text-slate-950">Faculty Portal</button>
-            <button type="button" onclick="switchTab('principal'); toggleMobileMenu();" id="mob-principal-btn" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-white border border-white/15">Principal Admin</button>
+            <a href="index.html" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-white/10">Home</a>
+            <button type="button" onclick="switchTab('faculty'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-amber-400 text-slate-950">Faculty Portal</button>
+            <button type="button" onclick="switchTab('principal'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-white border border-white/15">Principal Admin</button>
             <button type="button" onclick="openAppearanceModal(); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-amber-300 border border-white/15 hover:bg-white/10">Change Logo &amp; Background</button>
         </div>
     </header>
@@ -122,10 +110,12 @@
             <!-- Top Title Banner -->
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 text-white">
                 <div class="space-y-2 max-w-2xl">
-                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-semibold tracking-wider uppercase text-amber-200">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        Bokaro Thermal Sandhyakalin Degree College &bull; Digital Office
-                    </span>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-semibold tracking-wider uppercase text-amber-200">
+                            <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                            <span id="sync-label">Connecting...</span>
+                        </span>
+                    </div>
                     <h1 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight uppercase drop-shadow-md">
                         Leave Application System
                     </h1>
@@ -134,7 +124,6 @@
                     </p>
                 </div>
 
-                <!-- Quick Role Pill -->
                 <div class="inline-flex bg-black/35 backdrop-blur-md p-1.5 rounded-2xl border border-white/15 self-start lg:self-auto">
                     <button type="button" onclick="switchTab('faculty')" id="pill-faculty" class="px-4 py-2 rounded-xl text-xs font-bold transition bg-amber-400 text-slate-950">
                         Faculty Upload
@@ -161,7 +150,6 @@
                     </div>
 
                     <form id="leave-form" class="space-y-5">
-                        <!-- Faculty Name & Department -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label for="faculty-select" class="block text-xs font-bold text-slate-700 mb-1.5">Faculty Name *</label>
@@ -175,7 +163,6 @@
                             </div>
                         </div>
 
-                        <!-- Contact Details for Approval Notification -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label for="faculty-mobile" class="block text-xs font-bold text-slate-700 mb-1.5">Mobile / WhatsApp Number *</label>
@@ -187,7 +174,6 @@
                             </div>
                         </div>
 
-                        <!-- Leave Type & Dates -->
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div>
                                 <label for="leave-type" class="block text-xs font-bold text-slate-700 mb-1.5">Leave Type *</label>
@@ -209,13 +195,16 @@
                             </div>
                         </div>
 
-                        <!-- Reason -->
+                        <div id="days-badge" class="hidden items-center justify-between px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900">
+                            <span>Total Leave Duration</span>
+                            <span id="days-count-text" class="font-display font-extrabold text-sm text-navy-900">0 Days</span>
+                        </div>
+
                         <div>
                             <label for="leave-reason" class="block text-xs font-bold text-slate-700 mb-1.5">Reason / Summary *</label>
                             <textarea id="leave-reason" rows="2" required placeholder="Briefly state the reason for your leave request..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none resize-none"></textarea>
                         </div>
 
-                        <!-- File Upload (PDF, JPEG, JPG, PNG) -->
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1.5">Upload Leave Application (PDF, JPEG, JPG, PNG) *</label>
                             <label id="drop-zone" for="leave-file" class="flex flex-col items-center justify-center w-full p-5 border-2 border-dashed border-slate-300 rounded-2xl bg-slate-50 hover:bg-amber-50/50 hover:border-amber-400 cursor-pointer transition text-center">
@@ -227,9 +216,9 @@
                             <p id="file-error" class="hidden text-xs font-semibold text-rose-600 mt-1.5"></p>
                         </div>
 
-                        <button type="submit" class="w-full py-3 px-6 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-display font-bold text-sm transition shadow-lg flex items-center justify-center gap-2">
+                        <button id="submit-btn" type="submit" class="w-full py-3 px-6 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-display font-bold text-sm transition shadow-lg flex items-center justify-center gap-2">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
-                            Submit Application to Principal
+                            <span>Submit Application to Principal</span>
                         </button>
                     </form>
                 </div>
@@ -238,8 +227,11 @@
                 <div class="lg:col-span-5 space-y-5">
                     <div class="bg-white rounded-2xl p-6 shadow-2xl border border-slate-100">
                         <div class="flex items-center justify-between mb-4">
-                            <h3 class="font-display font-extrabold text-lg text-navy-900">Submitted Applications</h3>
-                            <span id="faculty-status-count" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">0</span>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-display font-extrabold text-lg text-navy-900">Submitted Applications</h3>
+                                <span id="faculty-status-count" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">0</span>
+                            </div>
+                            <button type="button" onclick="refreshAllData(true)" class="text-xs font-bold text-amber-600 hover:underline">Refresh</button>
                         </div>
                         <div id="faculty-history-list" class="space-y-3 max-h-[520px] overflow-y-auto pr-1">
                             <!-- Rendered dynamically -->
@@ -258,7 +250,7 @@
             <!-- ==================== VIEW 2: PRINCIPAL ADMIN PORTAL ==================== -->
             <section id="view-principal" class="hidden space-y-6">
 
-                <!-- Login Card (shown when logged out) -->
+                <!-- Login Card -->
                 <div id="principal-login-card" class="max-w-md mx-auto bg-white rounded-2xl p-7 shadow-2xl border border-slate-100">
                     <div class="text-center mb-6">
                         <div class="w-14 h-14 mx-auto rounded-2xl bg-navy-900 text-amber-400 flex items-center justify-center shadow-md mb-3">
@@ -285,26 +277,35 @@
                         </button>
                     </form>
 
-                    
+                    <div class="mt-5 pt-4 border-t border-slate-100 text-center text-[11px] text-slate-400">
+                        Default Credentials: <strong class="text-slate-600">principal</strong> / <strong class="text-slate-600">btsdc2026</strong>
+                    </div>
                 </div>
 
-                <!-- Principal Dashboard (shown when logged in) -->
+                <!-- Principal Dashboard -->
                 <div id="principal-dashboard" class="hidden space-y-6">
-                    <!-- Top Bar -->
-                    <div class="bg-white rounded-2xl p-5 shadow-xl border border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="bg-white rounded-2xl p-5 shadow-xl border border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                         <div>
                             <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Authenticated Session</span>
                             <h2 class="font-display font-extrabold text-xl sm:text-2xl text-navy-900">Principal Review Dashboard</h2>
                         </div>
-                        <div class="flex items-center gap-3">
-                           
-                            <button type="button" onclick="logoutPrincipal()" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs transition border border-rose-200">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <button type="button" onclick="refreshAllData(true)" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-xs transition border border-amber-200">
+                                Sync Now
+                            </button>
+                            <button type="button" onclick="exportToCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs transition border border-emerald-200 flex items-center gap-1.5">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                Export CSV
+                            </button>
+                            <button type="button" onclick="openPasswordModal()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
+                                Change Password
+                            </button>
+                            <button type="button" onclick="logoutPrincipal()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs transition border border-rose-200">
                                 Logout
                             </button>
                         </div>
                     </div>
 
-                    <!-- Stats Cards -->
                     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
                         <div class="bg-white rounded-2xl p-4 shadow-lg border border-slate-100">
                             <p class="text-xs font-semibold text-slate-500">Total Requests</p>
@@ -324,14 +325,18 @@
                         </div>
                     </div>
 
-                    <!-- Filter Bar & Applications List -->
                     <div class="bg-white rounded-2xl p-6 shadow-2xl border border-slate-100 space-y-5">
-                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4">
                             <div class="flex flex-wrap gap-2" id="admin-filters">
                                 <button type="button" onclick="setAdminFilter('All')" data-filter="All" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-navy-900 text-white">All</button>
                                 <button type="button" onclick="setAdminFilter('Pending')" data-filter="Pending" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Pending</button>
                                 <button type="button" onclick="setAdminFilter('Approved')" data-filter="Approved" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Approved</button>
                                 <button type="button" onclick="setAdminFilter('Rejected')" data-filter="Rejected" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Rejected</button>
+                            </div>
+
+                            <div class="relative w-full md:w-72">
+                                <input id="admin-search" type="text" placeholder="Search faculty, dept, ID..." class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none">
+                                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                             </div>
                         </div>
 
@@ -349,7 +354,34 @@
         <p>&copy; <span id="year"></span> Bokaro Thermal Sandhyakalin Degree College (BTSDC). All rights reserved.</p>
     </footer>
 
-    <!-- ==================== APPEARANCE (LOGO & BG) MODAL ==================== -->
+    <!-- ==================== CHANGE PASSWORD MODAL ==================== -->
+    <div id="password-modal" class="hidden fixed inset-0 z-50 bg-black/75 modal-backdrop flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+                <h3 class="font-display font-bold text-base text-navy-900">Change Principal Password</h3>
+                <button type="button" onclick="closePasswordModal()" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <form id="change-pass-form" class="p-5 space-y-4">
+                <div>
+                    <label for="current-pass" class="block text-xs font-bold text-slate-700 mb-1">Current Password</label>
+                    <input id="current-pass" type="password" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-amber-400">
+                </div>
+                <div>
+                    <label for="new-pass" class="block text-xs font-bold text-slate-700 mb-1">New Password (min 4 chars)</label>
+                    <input id="new-pass" type="password" minlength="4" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-amber-400">
+                </div>
+                <p id="pass-error" class="hidden text-xs font-semibold text-rose-600"></p>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closePasswordModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-bold hover:bg-navy-800">Update Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== APPEARANCE MODAL ==================== -->
     <div id="appearance-modal" class="hidden fixed inset-0 z-50 bg-black/75 modal-backdrop flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
             <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
@@ -362,18 +394,14 @@
                 </button>
             </div>
             <div class="p-5 space-y-5">
-                <!-- Upload Logo -->
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">College Logo (PNG / JPG)</label>
                     <input id="custom-logo-input" type="file" accept="image/png,image/jpeg,image/webp" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-amber-100 file:text-amber-800 hover:file:bg-amber-200 cursor-pointer">
                 </div>
-
-                <!-- Upload Background -->
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">Campus Background Image (JPG / PNG / WebP)</label>
                     <input id="custom-bg-input" type="file" accept="image/png,image/jpeg,image/webp" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-navy-900 file:text-white hover:file:bg-navy-800 cursor-pointer">
                 </div>
-
                 <div class="flex items-center justify-between pt-3 border-t border-slate-100">
                     <button type="button" onclick="resetAppearance()" class="text-xs font-bold text-rose-600 hover:underline">Reset to Default</button>
                     <button type="button" onclick="closeAppearanceModal()" class="px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-bold hover:bg-navy-800">Done</button>
@@ -405,12 +433,16 @@
 
     <!-- ==================== APPLICATION SCRIPT ==================== -->
     <script>
-        // ===== DEFAULT BRANDING (You can also change these file paths/URLs directly) =====
+        // ===== FIREBASE REALTIME DATABASE URL =====
+        const FIREBASE_DB_URL = 'https://btsdc-leave-system-5acd7-default-rtdb.asia-southeast1.firebasedatabase.app';
+
         const DEFAULT_LOGO = 'logo.png';
         const DEFAULT_BG = 'BG1.jpg';
+        const DEFAULT_ADMIN_PASS = 'btsdc2026';
 
         const STORAGE_KEY = 'btsdc_leave_applications_v1';
         const SESSION_KEY = 'btsdc_principal_logged_in';
+        const PASS_STORAGE_KEY = 'btsdc_principal_password';
         const LOGO_STORAGE_KEY = 'btsdc_custom_logo';
         const BG_STORAGE_KEY = 'btsdc_custom_bg';
         const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2 MB
@@ -427,22 +459,148 @@
             { name: 'Other Faculty Member', dept: '', mobile: '' }
         ];
 
+        let applicationsCache = [];
         let currentFilter = 'All';
+        let searchQuery = '';
         let selectedFileData = null;
 
-        // Initialize Page
-        document.addEventListener('DOMContentLoaded', () => {
+        const cleanDbUrl = FIREBASE_DB_URL.replace(/\/+$/, '');
+        const isCloudEnabled = Boolean(cleanDbUrl);
+
+        document.addEventListener('DOMContentLoaded', async () => {
             document.getElementById('year').textContent = new Date().getFullYear();
+            updateSyncIndicator();
             applySavedAppearance();
             setupAppearanceInputs();
             populateFacultyDropdown();
+            setupDateCalculator();
             setupFileUpload();
             setupForms();
-            renderFacultyHistory();
+
+            await refreshAllData(false);
             checkPrincipalSession();
+
+            // Auto-sync every 20 seconds when using Cloud DB
+            if (isCloudEnabled) {
+                setInterval(() => refreshAllData(false), 20000);
+            }
+
+            document.getElementById('admin-search').addEventListener('input', (e) => {
+                searchQuery = e.target.value.trim().toLowerCase();
+                renderPrincipalDashboard();
+            });
         });
 
-        // ===== CUSTOM LOGO & BACKGROUND LOGIC =====
+        function updateSyncIndicator() {
+            const dot = document.getElementById('sync-dot');
+            const label = document.getElementById('sync-label');
+            if (isCloudEnabled) {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+                label.textContent = 'BTSDC Digital Office • Cloud Sync Active';
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+                label.textContent = 'BTSDC Digital Office • Local Mode (Add Firebase URL to sync)';
+            }
+        }
+
+        // ===== CLOUD + LOCAL STORAGE LAYER =====
+        async function fetchApplications() {
+            if (!isCloudEnabled) {
+                try {
+                    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+                } catch {
+                    return [];
+                }
+            }
+
+            try {
+                const res = await fetch(`${cleanDbUrl}/applications.json`);
+                if (!res.ok) throw new Error('Failed to fetch');
+                const data = await res.json();
+                if (!data) return [];
+                return Object.values(data).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            } catch (err) {
+                showToast('Could not connect to cloud database.');
+                return applicationsCache;
+            }
+        }
+
+        async function saveApplicationToDb(app) {
+            if (!isCloudEnabled) {
+                const apps = await fetchApplications();
+                const idx = apps.findIndex(a => a.id === app.id);
+                if (idx >= 0) apps[idx] = app;
+                else apps.unshift(app);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(apps));
+                applicationsCache = apps;
+                return;
+            }
+
+            const res = await fetch(`${cleanDbUrl}/applications/${encodeURIComponent(app.id)}.json`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(app)
+            });
+            if (!res.ok) throw new Error('Cloud save failed');
+            await refreshAllData(false);
+        }
+
+        async function deleteApplicationFromDb(id) {
+            if (!isCloudEnabled) {
+                const apps = applicationsCache.filter(a => a.id !== id);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(apps));
+                applicationsCache = apps;
+                return;
+            }
+
+            const res = await fetch(`${cleanDbUrl}/applications/${encodeURIComponent(id)}.json`, {
+                method: 'DELETE'
+            });
+            if (!res.ok) throw new Error('Cloud delete failed');
+            await refreshAllData(false);
+        }
+
+        async function refreshAllData(showMessage = false) {
+            applicationsCache = await fetchApplications();
+            renderFacultyHistory();
+            if (sessionStorage.getItem(SESSION_KEY) === 'true') {
+                renderPrincipalDashboard();
+            }
+            if (showMessage) showToast('Applications synced!');
+        }
+
+        // ===== AUTO-CALCULATE LEAVE DAYS =====
+        function calculateDays(fromStr, toStr) {
+            if (!fromStr || !toStr) return 0;
+            const start = new Date(fromStr);
+            const end = new Date(toStr);
+            if (end < start) return -1;
+            return Math.round((end - start) / (1000 * 60 * 60 * 24)) + 1;
+        }
+
+        function setupDateCalculator() {
+            const fromInput = document.getElementById('from-date');
+            const toInput = document.getElementById('to-date');
+            const badge = document.getElementById('days-badge');
+            const countText = document.getElementById('days-count-text');
+
+            const update = () => {
+                const days = calculateDays(fromInput.value, toInput.value);
+                if (days > 0) {
+                    countText.textContent = `${days} ${days === 1 ? 'Day' : 'Days'}`;
+                    badge.classList.remove('hidden');
+                    badge.classList.add('flex');
+                } else {
+                    badge.classList.add('hidden');
+                    badge.classList.remove('flex');
+                }
+            };
+
+            fromInput.addEventListener('change', update);
+            toInput.addEventListener('change', update);
+        }
+
+        // ===== CUSTOM LOGO & BACKGROUND =====
         function applySavedAppearance() {
             const savedLogo = localStorage.getItem(LOGO_STORAGE_KEY) || DEFAULT_LOGO;
             const savedBg = localStorage.getItem(BG_STORAGE_KEY) || DEFAULT_BG;
@@ -462,7 +620,7 @@
                         applySavedAppearance();
                         showToast('Logo updated!');
                     } catch {
-                        showToast('Image too large for browser storage. Use a smaller file.');
+                        showToast('Image too large. Use a smaller file.');
                     }
                 };
                 reader.readAsDataURL(file);
@@ -478,20 +636,15 @@
                         applySavedAppearance();
                         showToast('Background updated!');
                     } catch {
-                        showToast('Image too large for browser storage. Use a smaller file.');
+                        showToast('Image too large. Use a smaller file.');
                     }
                 };
                 reader.readAsDataURL(file);
             });
         }
 
-        function openAppearanceModal() {
-            document.getElementById('appearance-modal').classList.remove('hidden');
-        }
-
-        function closeAppearanceModal() {
-            document.getElementById('appearance-modal').classList.add('hidden');
-        }
+        function openAppearanceModal() { document.getElementById('appearance-modal').classList.remove('hidden'); }
+        function closeAppearanceModal() { document.getElementById('appearance-modal').classList.add('hidden'); }
 
         function resetAppearance() {
             localStorage.removeItem(LOGO_STORAGE_KEY);
@@ -502,7 +655,20 @@
             showToast('Logo and background reset to defaults.');
         }
 
-        // Populate Faculty Dropdown & Auto-fill Department + Mobile
+        // ===== PASSWORD MANAGEMENT =====
+        function getAdminPassword() {
+            return localStorage.getItem(PASS_STORAGE_KEY) || DEFAULT_ADMIN_PASS;
+        }
+        function openPasswordModal() {
+            document.getElementById('pass-error').classList.add('hidden');
+            document.getElementById('change-pass-form').reset();
+            document.getElementById('password-modal').classList.remove('hidden');
+        }
+        function closePasswordModal() {
+            document.getElementById('password-modal').classList.add('hidden');
+        }
+
+        // ===== FACULTY DROPDOWN =====
         function populateFacultyDropdown() {
             const select = document.getElementById('faculty-select');
             FACULTY_LIST.forEach(fac => {
@@ -521,7 +687,7 @@
             });
         }
 
-        // Tab Switching
+        // ===== TAB SWITCHING =====
         function switchTab(tab) {
             const facultyView = document.getElementById('view-faculty');
             const principalView = document.getElementById('view-principal');
@@ -540,7 +706,7 @@
 
                 pillFac.className = 'px-4 py-2 rounded-xl text-xs font-bold transition bg-amber-400 text-slate-950';
                 pillPri.className = 'px-4 py-2 rounded-xl text-xs font-bold transition text-white/85 hover:text-white';
-                renderFacultyHistory();
+                refreshAllData(false);
             } else {
                 facultyView.classList.add('hidden');
                 principalView.classList.remove('hidden');
@@ -551,6 +717,7 @@
                 pillPri.className = 'px-4 py-2 rounded-xl text-xs font-bold transition bg-amber-400 text-slate-950';
                 pillFac.className = 'px-4 py-2 rounded-xl text-xs font-bold transition text-white/85 hover:text-white';
                 checkPrincipalSession();
+                refreshAllData(false);
             }
         }
 
@@ -558,7 +725,7 @@
             document.getElementById('mobile-menu').classList.toggle('hidden');
         }
 
-        // File Upload & Validation
+        // ===== FILE UPLOAD =====
         function setupFileUpload() {
             const fileInput = document.getElementById('leave-file');
             const labelText = document.getElementById('file-label-text');
@@ -604,15 +771,16 @@
             });
         }
 
-        // Forms Handling
+        // ===== FORMS =====
         function setupForms() {
-            document.getElementById('leave-form').addEventListener('submit', (e) => {
+            document.getElementById('leave-form').addEventListener('submit', async (e) => {
                 e.preventDefault();
 
                 const fromDate = document.getElementById('from-date').value;
                 const toDate = document.getElementById('to-date').value;
+                const totalDays = calculateDays(fromDate, toDate);
 
-                if (toDate < fromDate) {
+                if (totalDays < 1) {
                     showToast('To Date cannot be earlier than From Date.');
                     return;
                 }
@@ -622,8 +790,13 @@
                     return;
                 }
 
+                const submitBtn = document.getElementById('submit-btn');
+                submitBtn.disabled = true;
+                submitBtn.querySelector('span').textContent = 'Submitting...';
+
                 const newApp = {
                     id: 'BTSDC-' + Date.now().toString().slice(-6),
+                    createdAt: Date.now(),
                     facultyName: document.getElementById('faculty-select').value,
                     department: document.getElementById('faculty-dept').value.trim(),
                     mobile: document.getElementById('faculty-mobile').value.trim(),
@@ -631,6 +804,7 @@
                     leaveType: document.getElementById('leave-type').value,
                     fromDate,
                     toDate,
+                    totalDays,
                     reason: document.getElementById('leave-reason').value.trim(),
                     file: selectedFileData,
                     status: 'Pending',
@@ -638,16 +812,21 @@
                     submittedAt: new Date().toLocaleString('en-IN')
                 };
 
-                const apps = getApplications();
-                apps.unshift(newApp);
-                saveApplications(apps);
-
-                e.target.reset();
-                selectedFileData = null;
-                document.getElementById('file-label-text').textContent = 'Click to choose file or drag & drop';
-
-                renderFacultyHistory();
-                showToast(`Application ${newApp.id} submitted successfully!`);
+                try {
+                    await saveApplicationToDb(newApp);
+                    e.target.reset();
+                    selectedFileData = null;
+                    document.getElementById('file-label-text').textContent = 'Click to choose file or drag & drop';
+                    document.getElementById('days-badge').classList.add('hidden');
+                    document.getElementById('days-badge').classList.remove('flex');
+                    renderFacultyHistory();
+                    showToast(`Application ${newApp.id} submitted successfully!`);
+                } catch {
+                    showToast('Failed to submit application. Please check your connection.');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.querySelector('span').textContent = 'Submit Application to Principal';
+                }
             });
 
             document.getElementById('principal-login-form').addEventListener('submit', (e) => {
@@ -656,7 +835,7 @@
                 const pass = document.getElementById('admin-pass').value.trim();
                 const err = document.getElementById('login-error');
 
-                if (user === 'principal' && pass === 'btsdc2026') {
+                if (user === 'principal' && pass === getAdminPassword()) {
                     sessionStorage.setItem(SESSION_KEY, 'true');
                     err.classList.add('hidden');
                     e.target.reset();
@@ -667,28 +846,28 @@
                     err.classList.remove('hidden');
                 }
             });
+
+            document.getElementById('change-pass-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const current = document.getElementById('current-pass').value.trim();
+                const next = document.getElementById('new-pass').value.trim();
+                const err = document.getElementById('pass-error');
+
+                if (current !== getAdminPassword()) {
+                    err.textContent = 'Current password is incorrect.';
+                    err.classList.remove('hidden');
+                    return;
+                }
+
+                localStorage.setItem(PASS_STORAGE_KEY, next);
+                closePasswordModal();
+                showToast('Principal password updated successfully!');
+            });
         }
 
-        // Storage Helpers
-        function getApplications() {
-            try {
-                return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-            } catch {
-                return [];
-            }
-        }
-
-        function saveApplications(apps) {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(apps));
-            } catch {
-                showToast('Storage full! Please clear old applications.');
-            }
-        }
-
-        // Render Faculty History
+        // ===== RENDER FACULTY HISTORY =====
         function renderFacultyHistory() {
-            const apps = getApplications();
+            const apps = applicationsCache;
             const list = document.getElementById('faculty-history-list');
             document.getElementById('faculty-status-count').textContent = apps.length;
 
@@ -697,7 +876,9 @@
                 return;
             }
 
-            list.innerHTML = apps.map(app => `
+            list.innerHTML = apps.map(app => {
+                const days = app.totalDays || calculateDays(app.fromDate, app.toDate);
+                return `
                 <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
                     <div class="flex items-start justify-between gap-2">
                         <div>
@@ -706,18 +887,18 @@
                         </div>
                         ${getStatusBadge(app.status)}
                     </div>
-                    <p class="text-xs text-slate-600"><strong>Dates:</strong> ${app.fromDate} to ${app.toDate}</p>
+                    <p class="text-xs text-slate-600"><strong>Dates:</strong> ${app.fromDate} to ${app.toDate} <span class="text-amber-700 font-bold">(${days} ${days === 1 ? 'Day' : 'Days'})</span></p>
                     <p class="text-xs text-slate-600 line-clamp-2">${escapeHtml(app.reason)}</p>
                     ${app.remarks ? `<p class="text-[11px] text-navy-900 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5"><strong>Principal Remarks:</strong> ${escapeHtml(app.remarks)}</p>` : ''}
                     <div class="flex items-center justify-between pt-1 text-[11px] text-slate-400">
                         <span>ID: ${app.id}</span>
                         <button type="button" onclick="openPreviewModal('${app.id}')" class="text-amber-600 hover:underline font-semibold">View Attachment</button>
                     </div>
-                </div>
-            `).join('');
+                </div>`;
+            }).join('');
         }
 
-        // Principal Session & Dashboard
+        // ===== PRINCIPAL DASHBOARD =====
         function checkPrincipalSession() {
             const loggedIn = sessionStorage.getItem(SESSION_KEY) === 'true';
             document.getElementById('principal-login-card').classList.toggle('hidden', loggedIn);
@@ -743,22 +924,35 @@
             renderPrincipalDashboard();
         }
 
+        function getFilteredApplications() {
+            return applicationsCache.filter(app => {
+                const matchesStatus = currentFilter === 'All' || app.status === currentFilter;
+                const matchesSearch = !searchQuery ||
+                    app.facultyName.toLowerCase().includes(searchQuery) ||
+                    app.department.toLowerCase().includes(searchQuery) ||
+                    app.leaveType.toLowerCase().includes(searchQuery) ||
+                    app.id.toLowerCase().includes(searchQuery);
+                return matchesStatus && matchesSearch;
+            });
+        }
+
         function renderPrincipalDashboard() {
-            const apps = getApplications();
+            const apps = applicationsCache;
             document.getElementById('stat-total').textContent = apps.length;
             document.getElementById('stat-pending').textContent = apps.filter(a => a.status === 'Pending').length;
             document.getElementById('stat-approved').textContent = apps.filter(a => a.status === 'Approved').length;
             document.getElementById('stat-rejected').textContent = apps.filter(a => a.status === 'Rejected').length;
 
-            const filtered = currentFilter === 'All' ? apps : apps.filter(a => a.status === currentFilter);
+            const filtered = getFilteredApplications();
             const container = document.getElementById('principal-applications-list');
 
             if (filtered.length === 0) {
-                container.innerHTML = `<p class="text-sm text-slate-400 text-center py-10">No applications found in "${currentFilter}".</p>`;
+                container.innerHTML = `<p class="text-sm text-slate-400 text-center py-10">No matching applications found.</p>`;
                 return;
             }
 
             container.innerHTML = filtered.map(app => {
+                const days = app.totalDays || calculateDays(app.fromDate, app.toDate);
                 const waUrl = buildWhatsAppUrl(app);
                 const mailUrl = buildEmailUrl(app);
 
@@ -766,19 +960,25 @@
                 <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
-                            <div class="flex items-center gap-2">
+                            <div class="flex items-center gap-2 flex-wrap">
                                 <h4 class="font-display font-bold text-base text-navy-900">${escapeHtml(app.facultyName)}</h4>
                                 ${getStatusBadge(app.status)}
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-200 text-slate-700">${app.id}</span>
                             </div>
                             <p class="text-xs text-slate-500">${escapeHtml(app.department)} &bull; ${escapeHtml(app.leaveType)} &bull; Submitted: ${app.submittedAt}</p>
                         </div>
-                        <button type="button" onclick="openPreviewModal('${app.id}')" class="self-start sm:self-auto px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold text-navy-900 hover:bg-slate-100">
-                            View Attachment
-                        </button>
+                        <div class="flex items-center gap-2 self-start sm:self-auto">
+                            <button type="button" onclick="openPreviewModal('${app.id}')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold text-navy-900 hover:bg-slate-100">
+                                View Attachment
+                            </button>
+                            <button type="button" onclick="deleteApplication('${app.id}')" title="Delete Application" class="p-1.5 rounded-lg bg-white border border-rose-200 text-rose-600 hover:bg-rose-50">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                            </button>
+                        </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-slate-600 bg-white p-3 rounded-xl border border-slate-100">
-                        <div><strong>Dates:</strong> ${app.fromDate} to ${app.toDate}</div>
+                        <div><strong>Dates:</strong> ${app.fromDate} to ${app.toDate} (${days}d)</div>
                         <div><strong>Mobile:</strong> ${escapeHtml(app.mobile)}</div>
                         <div><strong>Email:</strong> ${escapeHtml(app.email)}</div>
                     </div>
@@ -800,36 +1000,85 @@
             }).join('');
         }
 
-        function updateStatus(id, newStatus) {
-            const apps = getApplications();
-            const idx = apps.findIndex(a => a.id === id);
-            if (idx === -1) return;
+        async function updateStatus(id, newStatus) {
+            const app = applicationsCache.find(a => a.id === id);
+            if (!app) return;
 
             const remarkInput = document.getElementById(`remark-${id}`);
-            apps[idx].status = newStatus;
-            apps[idx].remarks = remarkInput ? remarkInput.value.trim() : '';
+            const updated = {
+                ...app,
+                status: newStatus,
+                remarks: remarkInput ? remarkInput.value.trim() : ''
+            };
 
-            saveApplications(apps);
-            renderPrincipalDashboard();
-            showToast(`Application ${id} marked as ${newStatus}.`);
+            try {
+                await saveApplicationToDb(updated);
+                renderPrincipalDashboard();
+                showToast(`Application ${id} marked as ${newStatus}.`);
+            } catch {
+                showToast('Failed to update status. Try again.');
+            }
         }
 
-        // Notification URL Builders
+        async function deleteApplication(id) {
+            if (!confirm(`Delete application ${id}? This cannot be undone.`)) return;
+            try {
+                await deleteApplicationFromDb(id);
+                renderPrincipalDashboard();
+                renderFacultyHistory();
+                showToast(`Application ${id} deleted.`);
+            } catch {
+                showToast('Failed to delete application.');
+            }
+        }
+
+        // ===== EXPORT TO CSV =====
+        function exportToCSV() {
+            const apps = getFilteredApplications();
+            if (apps.length === 0) {
+                showToast('No applications to export.');
+                return;
+            }
+
+            const headers = ['ID', 'Faculty Name', 'Department', 'Leave Type', 'From Date', 'To Date', 'Total Days', 'Status', 'Mobile', 'Email', 'Reason', 'Principal Remarks', 'Submitted At'];
+            const rows = apps.map(a => {
+                const days = a.totalDays || calculateDays(a.fromDate, a.toDate);
+                return [
+                    a.id, a.facultyName, a.department, a.leaveType,
+                    a.fromDate, a.toDate, days, a.status,
+                    a.mobile, a.email, a.reason, a.remarks, a.submittedAt
+                ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',');
+            });
+
+            const csvContent = [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `BTSDC_Leave_Applications_${new Date().toISOString().slice(0, 10)}.csv`;
+            link.click();
+            URL.revokeObjectURL(url);
+            showToast('CSV exported successfully!');
+        }
+
+        // ===== NOTIFICATIONS =====
         function buildWhatsAppUrl(app) {
             const phone = app.mobile.replace(/[^0-9]/g, '');
-            const msg = `Dear ${app.facultyName}, your ${app.leaveType} application (${app.fromDate} to ${app.toDate}) at BTSDC has been *${app.status.toUpperCase()}*.${app.remarks ? ' Remarks: ' + app.remarks : ''} - Principal, BTSDC`;
+            const days = app.totalDays || calculateDays(app.fromDate, app.toDate);
+            const msg = `Dear ${app.facultyName}, your ${app.leaveType} application (${app.fromDate} to ${app.toDate}, ${days} ${days === 1 ? 'day' : 'days'}) at BTSDC has been *${app.status.toUpperCase()}*.${app.remarks ? ' Remarks: ' + app.remarks : ''} - Principal, BTSDC`;
             return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
         }
 
         function buildEmailUrl(app) {
+            const days = app.totalDays || calculateDays(app.fromDate, app.toDate);
             const subject = `Leave Application ${app.status} - BTSDC (${app.id})`;
-            const body = `Dear ${app.facultyName},\n\nYour ${app.leaveType} application from ${app.fromDate} to ${app.toDate} has been ${app.status.toUpperCase()}.\n${app.remarks ? 'Remarks: ' + app.remarks + '\n' : ''}\nRegards,\nPrincipal\nBokaro Thermal Sandhyakalin Degree College`;
+            const body = `Dear ${app.facultyName},\n\nYour ${app.leaveType} application from ${app.fromDate} to ${app.toDate} (${days} ${days === 1 ? 'day' : 'days'}) has been ${app.status.toUpperCase()}.\n${app.remarks ? 'Remarks: ' + app.remarks + '\n' : ''}\nRegards,\nPrincipal\nBokaro Thermal Sandhyakalin Degree College`;
             return `mailto:${encodeURIComponent(app.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         }
 
-        // Attachment Preview Modal
+        // ===== ATTACHMENT PREVIEW =====
         function openPreviewModal(id) {
-            const app = getApplications().find(a => a.id === id);
+            const app = applicationsCache.find(a => a.id === id);
             if (!app || !app.file) return;
 
             document.getElementById('modal-file-title').textContent = app.file.name;
@@ -849,7 +1098,7 @@
             document.getElementById('preview-modal').classList.add('hidden');
         }
 
-        // Helpers
+        // ===== HELPERS =====
         function getStatusBadge(status) {
             if (status === 'Approved') return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">Approved</span>`;
             if (status === 'Rejected') return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">Rejected</span>`;

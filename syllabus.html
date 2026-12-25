@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Syllabus | Bokaro Thermal Sandhyakalin Degree College (BTSDC)</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -33,298 +33,101 @@
             background-image:
                 linear-gradient(
                     112deg,
-                    rgba(10, 26, 20, 0.78) 0%,
-                    rgba(15, 36, 28, 0.58) 50%,
-                    rgba(12, 24, 32, 0.62) 100%
+                    rgba(10, 26, 20, 0.92) 0%,
+                    rgba(15, 36, 28, 0.82) 50%,
+                    rgba(12, 24, 32, 0.85) 100%
                 ),
+                radial-gradient(circle at 20% 25%, rgba(245, 158, 11, 0.14), transparent 45%),
                 url('BG1.jpg');
             background-size: cover;
             background-position: center;
-            background-attachment: fixed;
         }
-        @media (max-width: 1024px) {
-            .campus-bg { background-attachment: scroll; }
+        @keyframes pulseSlow {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.06); opacity: 0.85; }
         }
-        .syllabus-card:hover .megaphone-svg {
-            transform: rotate(-8deg) scale(1.06);
-        }
-        .megaphone-svg {
-            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        .modal-backdrop {
-            backdrop-filter: blur(5px);
-            -webkit-backdrop-filter: blur(5px);
-        }
-        @keyframes toastIn {
-            from { opacity: 0; transform: translate(-50%, 16px); }
-            to { opacity: 1; transform: translate(-50%, 0); }
-        }
-        .toast-animate {
-            animation: toastIn 0.25s ease-out forwards;
+        .pulse-slow {
+            animation: pulseSlow 2.6s ease-in-out infinite;
         }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-800 antialiased overflow-x-hidden flex flex-col min-h-screen">
+<body class="campus-bg min-h-screen flex flex-col justify-between text-white antialiased">
 
-    <!-- ==================== HEADER / NAVIGATION ==================== -->
-    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-black/25 backdrop-blur-md border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <!-- College Crest -->
-                <a href="index.html" class="flex items-center gap-3 group focus:outline-none">
-                    <div class="bg-white rounded-xl p-1.5 shadow-lg shadow-black/25 group-hover:scale-105 transition-transform">
-                        <img src="logo.png" alt="BTSDC Logo" class="w-11 h-11 object-contain">
-                    </div>
-                    <div class="hidden sm:block text-white leading-tight">
-                        <span class="block font-display font-bold text-sm tracking-wide">BTSDC</span>
-                        <span class="block text-[11px] text-white/75 font-medium">Estd. 1994</span>
-                    </div>
-                </a>
-
-                <!-- Desktop Navigation -->
-                <nav class="hidden lg:flex items-center space-x-1" aria-label="Main Navigation">
-                    <a href="index.html" class="px-3 py-2 text-[13px] font-semibold text-white hover:text-amber-300 transition-colors rounded-xl hover:bg-white/10">Home</a>
-                    <button type="button" onclick="openSyllabusModal('commerce')" class="px-3 py-2 text-[13px] font-semibold text-white/95 hover:text-amber-300 transition-colors rounded-xl hover:bg-white/10 uppercase">COMMERCE</button>
-                    <button type="button" onclick="openSyllabusModal('political-science')" class="px-3 py-2 text-[13px] font-semibold text-white/95 hover:text-amber-300 transition-colors rounded-xl hover:bg-white/10 uppercase">POLITICAL SCIENCE</button>
-                    <button type="button" onclick="openSyllabusModal('hindi')" class="px-3 py-2 text-[13px] font-semibold text-white/95 hover:text-amber-300 transition-colors rounded-xl hover:bg-white/10 uppercase">HINDI</button>
-                    <button type="button" onclick="openSyllabusModal('history')" class="px-3 py-2 text-[13px] font-semibold text-white/95 hover:text-amber-300 transition-colors rounded-xl hover:bg-white/10 uppercase">HISTORY</button>
-                    <button type="button" onclick="openSyllabusModal('economics')" class="px-3 py-2 text-[13px] font-semibold text-white/95 hover:text-amber-300 transition-colors rounded-xl hover:bg-white/10 uppercase">ECONOMICS</button>
-                </nav>
-
-                <!-- Mobile Menu Toggle -->
-                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-xl text-white hover:bg-white/15">
-                    <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-                    <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-        </div>
-
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-slate-900/95 backdrop-blur-lg border-t border-white/10 px-4 pt-2 pb-5 space-y-1">
-            <a href="index.html" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-white/10">Home</a>
-            <button type="button" onclick="openSyllabusModal('commerce'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-white/90 hover:bg-white/10 uppercase">COMMERCE</button>
-            <button type="button" onclick="openSyllabusModal('political-science'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-white/90 hover:bg-white/10 uppercase">POLITICAL SCIENCE</button>
-            <button type="button" onclick="openSyllabusModal('hindi'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-white/90 hover:bg-white/10 uppercase">HINDI</button>
-            <button type="button" onclick="openSyllabusModal('history'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-white/90 hover:bg-white/10 uppercase">HISTORY</button>
-            <button type="button" onclick="openSyllabusModal('economics'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-white/90 hover:bg-white/10 uppercase">ECONOMICS</button>
+    <!-- Top Header -->
+    <header class="px-6 py-5 border-b border-white/10 bg-black/20 backdrop-blur-md">
+        <div class="max-w-5xl mx-auto flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group focus:outline-none">
+                <div class="bg-white rounded-xl p-1.5 shadow-lg group-hover:scale-105 transition-transform">
+                    <img src="logo.png" alt="BTSDC Logo" onerror="this.src='https://placehold.co/40x40/0f1b3d/ffffff?text=BTSDC'" class="w-10 h-10 object-contain">
+                </div>
+                <div class="leading-tight">
+                    <span class="block font-display font-bold text-sm tracking-wide">BTSDC</span>
+                    <span class="block text-[11px] text-white/75">Bokaro Thermal Sandhyakalin Degree College</span>
+                </div>
+            </a>
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                Maintenance Mode
+            </span>
         </div>
     </header>
 
-    <!-- ==================== MAIN SYLLABUS HERO ==================== -->
-    <main class="campus-bg flex-1 flex items-center pt-28 pb-20 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-6xl mx-auto w-full">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+    <!-- Main Center Card -->
+    <main class="flex-1 flex items-center justify-center px-4 py-12">
+        <div class="max-w-xl w-full bg-white text-slate-800 rounded-3xl p-8 sm:p-10 shadow-2xl border border-slate-100 text-center space-y-6">
 
-                <!-- LEFT: Heading & Subtitle -->
-                <div class="lg:col-span-6 text-white space-y-4">
-                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-[11px] font-semibold tracking-wider uppercase text-amber-200">
-                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                        Bokaro Thermal Sandhyakalin Degree College
-                    </span>
-                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl xl:text-[3.1rem] tracking-tight leading-[1.1] uppercase drop-shadow-lg">
-                        View Your<br>
-                        Syllabus Now....
-                    </h1>
-                    <p class="font-display font-bold text-sm sm:text-base tracking-wider uppercase text-white/95 drop-shadow">
-                        Preview Complete Syllabus in One Place
-                    </p>
+            <!-- Icon -->
+            <div class="w-20 h-20 mx-auto rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center pulse-slow shadow-inner">
+                <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+            </div>
+
+            <!-- Message -->
+            <div class="space-y-2.5">
+                <p class="text-xs font-bold uppercase tracking-widest text-amber-600">We'll be right back</p>
+                <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900">
+                    Website Under Maintenance
+                </h1>
+                <p class="text-sm text-slate-600 leading-relaxed max-w-md mx-auto">
+                    The BTSDC Syllabus is currently undergoing scheduled maintenance and updates. Please check back shortly.
+                </p>
+            </div>
+
+            <!-- Status Box -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs text-slate-600 flex flex-col sm:flex-row items-center justify-between gap-2">
+                <span><strong class="text-navy-900">Status:</strong> Temporary Offline</span>
+                <span><strong class="text-navy-900">Expected Return:</strong> Soon</span>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="space-y-3 pt-2">
+                <a href="index.html" class="w-full px-6 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-display font-bold text-sm transition shadow-lg inline-flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    Go to Home Page
+                </a>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button type="button" onclick="location.reload()" class="w-full sm:flex-1 px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-display font-bold text-sm transition">
+                        Try Again / Refresh
+                    </button>
+                    <a href="tel:+919122865898" class="w-full sm:flex-1 px-6 py-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-display font-bold text-sm transition">
+                        Contact Principal Office
+                    </a>
                 </div>
-
-                <!-- RIGHT: Amber Syllabus Card -->
-                <div class="lg:col-span-6 flex justify-center lg:justify-start">
-                    <article class="syllabus-card w-full max-w-[300px] bg-white rounded-2xl overflow-hidden shadow-2xl shadow-black/50 border border-white/25 transition-transform duration-300 hover:-translate-y-1.5">
-                        <!-- Top Amber Graphic -->
-                        <div class="relative bg-gradient-to-br from-amber-400 via-orange-500 to-amber-800 p-5 h-52 flex flex-col items-center justify-center overflow-hidden">
-                            <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-white/15"></div>
-                            <div class="absolute bottom-2 left-2 w-10 h-10 rounded-full bg-yellow-300/20"></div>
-
-                            <!-- Notification Bell -->
-                            <div class="absolute top-3 left-3 w-7 h-7 bg-yellow-300 rounded-md shadow flex items-center justify-center -rotate-6">
-                                <svg class="w-4 h-4 text-amber-900" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"/></svg>
-                            </div>
-
-                            <!-- Megaphone SVG -->
-                            <svg class="megaphone-svg w-14 h-14 drop-shadow-md mb-1 -mt-1" viewBox="0 0 64 64" fill="none">
-                                <path d="M12 28L46 14V50L12 36V28Z" fill="#78350f"/>
-                                <path d="M46 14C50 14 52 22 52 32C52 42 50 50 46 50V14Z" fill="#fef08a"/>
-                                <path d="M12 28H6C4.89543 28 4 28.8954 4 30V34C4 35.1046 4.89543 36 6 36H12V28Z" fill="#451a03"/>
-                                <path d="M16 36L20 48H26L22 38" fill="#92400e"/>
-                            </svg>
-
-                            <span class="relative z-10 inline-block bg-yellow-300 text-amber-950 font-display font-extrabold text-[10px] px-2.5 py-0.5 rounded shadow-sm tracking-wider uppercase mb-1.5 transform -rotate-2">
-                                Attention!
-                            </span>
-
-                            <div class="relative z-10 bg-white rounded-xl px-4 py-2 text-center shadow-lg w-full max-w-[195px]">
-                                <p class="text-[9px] font-bold text-slate-500 uppercase tracking-wide leading-tight">Important Reminder:</p>
-                                <p class="font-display font-extrabold text-xs text-amber-600 leading-tight mt-0.5 uppercase">Preview<br>Syllabus</p>
-                            </div>
-                        </div>
-
-                        <!-- Card Body -->
-                        <div class="p-5 bg-white">
-                            <h2 class="font-display font-extrabold text-xs text-navy-900 uppercase tracking-wide mb-3 leading-snug">
-                                Available Syllabus for Preview
-                            </h2>
-                            <ol class="space-y-1.5 text-xs font-semibold text-slate-600">
-                                <li><button type="button" onclick="openSyllabusModal('commerce')" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-amber-50 hover:text-amber-700 transition flex items-center justify-between"><span>1. COMMERCE</span><span class="text-slate-400">View →</span></button></li>
-                                <li><button type="button" onclick="openSyllabusModal('economics')" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-amber-50 hover:text-amber-700 transition flex items-center justify-between"><span>2. ECONOMICS</span><span class="text-slate-400">View →</span></button></li>
-                                <li><button type="button" onclick="openSyllabusModal('political-science')" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-amber-50 hover:text-amber-700 transition flex items-center justify-between"><span>3. POLITICAL SCIENCE</span><span class="text-slate-400">View →</span></button></li>
-                                <li><button type="button" onclick="openSyllabusModal('hindi')" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-amber-50 hover:text-amber-700 transition flex items-center justify-between"><span>4. HINDI</span><span class="text-slate-400">View →</span></button></li>
-                                <li><button type="button" onclick="openSyllabusModal('history')" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-amber-50 hover:text-amber-700 transition flex items-center justify-between"><span>5. HISTORY</span><span class="text-slate-400">View →</span></button></li>
-                            </ol>
-                        </div>
-                    </article>
-                </div>
-
             </div>
         </div>
     </main>
 
-    <!-- ==================== FOOTER ==================== -->
-    <footer class="bg-slate-950 text-slate-400 border-t border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-            <p class="font-display font-bold text-white">Bokaro Thermal Sandhyakalin Degree College (BTSDC)</p>
-            <p class="text-slate-500">&copy; 2026 BTSDC &bull; Estd. 1994</p>
-        </div>
+    <!-- Footer -->
+    <footer class="px-6 py-5 text-center text-xs text-white/60 border-t border-white/10 bg-black/20">
+        <p>&copy; <span id="year"></span> Bokaro Thermal Sandhyakalin Degree College (BTSDC). All rights reserved.</p>
     </footer>
 
-    <!-- ==================== SYLLABUS PREVIEW MODAL ==================== -->
-    <div id="syllabus-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 modal-backdrop bg-black/65" role="dialog" aria-modal="true">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden">
-            <div class="px-6 py-4 bg-navy-900 text-white flex items-center justify-between">
-                <div>
-                    <span class="block text-[10px] font-bold uppercase tracking-wider text-amber-300">FYUGP (NEP 2020) Syllabus Preview</span>
-                    <h3 id="modal-title" class="font-display font-bold text-lg">Subject</h3>
-                </div>
-                <button type="button" onclick="closeSyllabusModal()" aria-label="Close modal" class="text-white/70 hover:text-white p-1.5 rounded-lg hover:bg-white/10">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-            <div id="modal-body" class="p-6 space-y-4 max-h-[75vh] overflow-y-auto"></div>
-            <div class="px-6 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
-                <span class="text-[11px] font-medium text-slate-500">Preview only &bull; BBMKU, Dhanbad</span>
-                <button type="button" onclick="closeSyllabusModal()" class="px-4 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold transition">Close</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== JAVASCRIPT ==================== -->
     <script>
-        const syllabusData = {
-            'commerce': {
-                name: 'Commerce Syllabus (B.Com FYUGP)',
-                items: [
-                    { sem: 'Sem I', code: 'MJ-1', title: 'Financial Accounts', credits: '4 Credits', units: 'Journal & Ledger, Trial Balance, Cash Book, Departmental Accounts, Incomplete Records, Partnership, Hire Purchase, Depreciation & Reserves' },
-                    { sem: 'Sem II', code: 'MJ-2', title: 'Advanced Financial Accounts', credits: '4 Credits', units: 'Dissolution of Partnership (Garner vs Murray), Branch Accounting, Not-for-Profit Org, Insolvency Acts, Consignment & Joint Venture' },
-                    { sem: 'Sem II', code: 'MJ-3', title: 'Business Organization and Management', credits: '4 Credits', units: 'Forms of Business Org, Planning & MBO, Principles of Management (Fayol), Business Finance, Authority, Coordination & Control' },
-                    { sem: 'Sem III', code: 'MJ-4', title: 'Business Laws and Practices', credits: '4 Credits', units: 'Indian Contract Act 1872, Indemnity/Guarantee/Bailment, Sale of Goods Act 1930, Negotiable Instruments Act 1881, Consumer Protection & Partnership Act' },
-                    { sem: 'Sem III', code: 'MJ-5', title: 'Corporate Accounting', credits: '4 Credits', units: 'Share Capital, Debentures, Final Accounts (Companies Act 2013), Winding Up, Amalgamation & Reconstruction, Consolidation, Valuation of Goodwill & Shares' },
-                    { sem: 'Sem IV', code: 'MJ-6', title: 'Business Economics', credits: '4 Credits', units: 'Demand & Elasticity, Consumer Behaviour, Production & Cost, Pricing & Market Structures, Macro Aspects (National Income, Inflation)' },
-                    { sem: 'Sem IV', code: 'MJ-7', title: 'Income Tax Law and Practice', credits: '4 Credits', units: 'Basic Concepts & Residential Status, Salary & House Property, Business/Profession & Capital Gains, Total Income & Tax Liability, Return Filing' },
-                    { sem: 'Sem IV', code: 'MJ-8', title: 'Business Statistics', credits: '4 Credits', units: 'Central Tendency & Dispersion, Probability Distributions, Correlation & Regression, Index Numbers, Time Series Analysis' },
-                    { sem: 'MDC', code: 'MDC', title: 'Accounting for Everyone', credits: '3 Credits', units: 'Intro to Accounting, Double Entry & BRS, Financial Statements, Computerized Accounting, Company Accounts' },
-                    { sem: 'Minor', code: 'MN-A/B/C', title: 'Discipline Minor Groups', credits: '4 Credits each', units: 'Group A (Micro Economics, Business Tax, Management, Digital Marketing) | Group B (Money & Banking, Industrial Eco, Law, Consumer Affairs) | Group C (Business Letters, Advertisement, Investment, E-Business)' }
-                ]
-            },
-            'economics': {
-                name: 'Economics Syllabus (B.A. Honours FYUGP)',
-                items: [
-                    { sem: 'Sem I', code: 'ECOMJ-1', title: 'Principles of Microeconomics', credits: '4 Credits', units: 'Introduction & PPC, Consumer Behavior (Cardinal/Ordinal Utility), Demand Analysis & Elasticity, Theory of Production' },
-                    { sem: 'Sem II', code: 'ECOMJ-2', title: 'Principles of Macroeconomics', credits: '4 Credits', units: 'Intro to Macroeconomics, National Income Accounting, Theory of Output & Employment, Fiscal & Monetary Policy' },
-                    { sem: 'Sem II', code: 'ECOMJ-3', title: 'Indian Economy', credits: '4 Credits', units: 'Framework & Natural Resources, Demography & Poverty, Indian Agriculture & Food Security, Industry & Foreign Trade' },
-                    { sem: 'Sem III', code: 'ECOMJ-4', title: 'Introductory Statistics for Economics', credits: '4 Credits', units: 'Intro & Data Collection, Univariate Analysis, Bivariate Analysis (Correlation/Regression), Probability' },
-                    { sem: 'Sem III', code: 'ECOMJ-5', title: 'Public Finance', credits: '4 Credits', units: 'Nature & Scope, Public Expenditure, Taxation (GST/VAT), Public Debt & Financial Administration' },
-                    { sem: 'Sem IV', code: 'ECOMJ-6', title: 'Money & Banking', credits: '4 Credits', units: 'Money & Quantity Theory, Central Banking (RBI), Commercial Banking & Credit Creation, Financial Markets' },
-                    { sem: 'Sem IV', code: 'ECOMJ-7', title: 'Environmental Economics', credits: '4 Credits', units: 'Intro & Resources, Environmental Externalities, Environmental Degradation & Pollution, Environmental Policies & Green GDP' },
-                    { sem: 'Sem IV', code: 'ECOMJ-8', title: 'Jharkhand Economy', credits: '4 Credits', units: 'Growth & Structure, Demographic Features, Poverty & Unemployment, Land, Forest & Environmental Issues' },
-                    { sem: 'Minor', code: 'ECO-MN-1A', title: 'Introductory Economics (Sem I)', credits: '4 Credits', units: 'Introduction, Consumer Behavior, Theory of Production, Theory of Costs & Revenue' },
-                    { sem: 'Minor', code: 'ECO-MN-1B', title: 'Money and Banking (Sem III)', credits: '4 Credits', units: 'Money, Inflation, Central Banking (RBI), Commercial Banking' },
-                    { sem: 'MDC', code: 'ECO-MDC', title: 'Introductory Economics', credits: '3 Credits', units: 'Introduction, Consumer Behaviour, Money & Inflation, Banking' }
-                ]
-            },
-            'political-science': {
-                name: 'Political Science Syllabus (B.A. FYUGP)',
-                items: [
-                    { sem: 'Sem I', code: 'POL MJ-1', title: 'Understanding Politics', credits: '4 Credits', units: 'Intro to Politics, Centrality of State, State & Nation, Democracy & Social Movements, Political Communication & Mass Media' },
-                    { sem: 'Sem II', code: 'POL MJ-2', title: 'Comparative Government and Politics', credits: '4 Credits', units: 'Understanding Comparative Politics, Approaches, Comparing Political Regimes, Electoral Systems, Party System' },
-                    { sem: 'Sem II', code: 'POL MJ-3', title: 'Political Theory', credits: '4 Credits', units: 'Political Questions, Liberal/Marxist/Feminist Approaches, Power, Theory of Justice, Freedom, Equality, Citizenship & Democracy' },
-                    { sem: 'Sem III', code: 'POL MJ-4', title: 'Ancient Indian Political Thought', credits: '4 Credits', units: 'Intro & Indian Vocabulary, Idea of Bharat, Idea of Statecraft (Kautilya), Conception of Monarchy, Diplomacy & Mandal Theory, Justice & Jurisprudence' },
-                    { sem: 'Sem III', code: 'POL MJ-5', title: 'Theory of International Relations', credits: '4 Credits', units: 'Key Concepts, Mainstream IR (Realism, Liberalism, Constructivism), Radical IR (Marxism, Postmodernism, Post colonialism, Feminism), Global IR' },
-                    { sem: 'Sem IV', code: 'POL MJ-6', title: 'Public Policy', credits: '4 Credits', units: 'Intro & Theories, Policy Design & Implementation, Evaluation, Citizen Initiative & Accountability (RTI), Public Policy in India' },
-                    { sem: 'Sem IV', code: 'POL MJ-7', title: 'Politics in India', credits: '4 Credits', units: 'Drivers of Indian Politics, Parties & Party System, Electoral Politics, Identity Politics, Religion & Secularism, Development Issues' },
-                    { sem: 'Sem IV', code: 'POL MJ-8', title: 'Western Political Thinkers', credits: '4 Credits', units: 'Plato, Aristotle, Machiavelli, Hobbes/Locke/Rousseau, Bentham & JS Mill, Karl Marx, Lenin & Mao' },
-                    { sem: 'Minor', code: 'POL MN-1A', title: 'Globalization and Politics (Sem I)', credits: '4 Credits', units: 'Intro to Globalization, Economic/Tech Drivers, Social Movements, Nation-State, Culture & Market' },
-                    { sem: 'Minor', code: 'POL MN-2B', title: 'Human Rights (Sem III)', credits: '4 Credits', units: 'Intro to Human Rights, Ideology & Hegemony, Conflict Zones & Violence, State & Human Rights, Discourses in India' },
-                    { sem: 'MDC', code: 'POL-MDC', title: 'Indian Constitution', credits: '3 Credits', units: 'India at Independence, Constituent Assembly Debates, Salient Features, Central & State Governments, Judiciary, Centre-State Relations' }
-                ]
-            },
-            'hindi': {
-                name: 'Hindi Syllabus (B.A. FYUGP 2023-27)',
-                items: [
-                    { sem: 'Sem I', code: 'MJ-01', title: 'हिन्दी साहित्य का इतिहास (रीतिकाल तक)', credits: '4 Credits', units: 'इकाई 1: इतिहास लेखन व काल-विभाजन | इकाई 2: आदिकालीन साहित्य | इकाई 3: भक्तिकालीन साहित्य | इकाई 4: रीतिकालीन साहित्य' },
-                    { sem: 'Sem II', code: 'MJ-02', title: 'हिन्दी साहित्य का इतिहास (आधुनिक काल)', credits: '4 Credits', units: 'इकाई 1: आधुनिकता व नवजागरण | इकाई 2: भारतेन्दु व द्विवेदी युग | इकाई 3: छायावाद, प्रयोगवाद, नई कविता | इकाई 4: गद्य विधाएँ' },
-                    { sem: 'Sem II', code: 'MJ-03', title: 'आदिकालीन एवं मध्यकालीन हिन्दी कविता', credits: '4 Credits', units: 'इकाई 1: कबीरदास | इकाई 2: जायसी (पद्मावत) | इकाई 3: तुलसीदास (रामचरितमानस) | इकाई 4: सूरदास' },
-                    { sem: 'Sem III', code: 'MJ-04', title: 'आधुनिक हिन्दी कविता (छायावाद तक)', credits: '4 Credits', units: 'इकाई 1: मैथिलीशरण गुप्त व रामनरेश त्रिपाठी | इकाई 2: जयशंकर प्रसाद | इकाई 3: सूर्यकांत त्रिपाठी निराला | इकाई 4: महादेवी वर्मा' },
-                    { sem: 'Sem III', code: 'MJ-05', title: 'छायावादोत्तर हिन्दी कविता', credits: '4 Credits', units: 'इकाई 1: नागार्जुन | इकाई 2: रामधारी सिंह दिनकर | इकाई 3: अज्ञेय | इकाई 4: भवानी प्रसाद मिश्र' },
-                    { sem: 'Minor', code: 'MN-1A', title: 'पाश्चात्य दार्शनिक चिंतन एवं हिन्दी साहित्य (Sem I)', credits: '4 Credits', units: 'अभिव्यंजनावाद, स्वच्छंदतावाद, अस्तित्ववाद, मनोविश्लेषणवाद, मार्क्सवाद, संरचनावाद, मिथक व प्रतीक' },
-                    { sem: 'Minor', code: 'MN-1B', title: 'आधुनिक भारतीय साहित्य (Sem III)', credits: '4 Credits', units: 'स्वाधीनता संग्राम व नवजागरण, राष्ट्रीयता, गाँधी व अरविन्द का प्रभाव, मार्क्सवाद व अस्तित्ववाद' },
-                    { sem: 'AEC', code: 'AEC-HINDI', title: 'हिन्दी व्याकरण, भाषा और सम्प्रेषण', credits: '2 Credits', units: 'Sem I/II: समास, पर्यायवाची, विलोम, मुहावरे, सम्प्रेषण | Sem III: भाषा के रूप, स्वर-व्यंजन, संधि, श्रवण/वाचन/लेखन' },
-                    { sem: 'MDC', code: 'MDC-HINDI', title: 'हिन्दी साहित्य एवं भाषा', credits: '3 Credits', units: 'साहित्येतिहास परंपरा, हिन्दी भाषा का उद्भव व बोलियाँ, प्रमुख कहानीकार (प्रेमचंद, जयशंकर प्रसाद, रेणु, राधाकृष्ण)' }
-                ]
-            },
-            'history': {
-                name: 'History Syllabus (B.A. Honours FYUGP)',
-                items: [
-                    { sem: 'Sem I', code: 'HIS-DMJ-1', title: 'History and Outline of Glorious Bharatvarsha', credits: '4 Credits', units: 'Concept of Bharatvarsha, Classification & Sources of Indian History, Knowledge Tradition & Culture, Science/Tech & Economy' },
-                    { sem: 'Sem II', code: 'HIS-DMJ-2', title: 'History of World Civilization', credits: '4 Credits', units: 'Egypt, Mesopotamia & Sumerians, China (Shang & Chou), Greece & Rome, Harappan Civilization' },
-                    { sem: 'Sem II', code: 'HIS-DMJ-3', title: 'History of India: Earliest Times to 550 C.E.', credits: '4 Credits', units: 'Sources & Pre-History, Vedic & Religious Movements, Mauryan Empire, Post-Mauryan, Sangam Age & Gupta Dynasty' },
-                    { sem: 'Sem III', code: 'HIS-DMJ-4', title: 'History of Europe: 13th Century to 1789 C.E.', credits: '4 Credits', units: '13th C Europe, Renaissance & Reformation, Colonial Expansion, Feudalism & Enlightenment, Glorious & French Revolution' },
-                    { sem: 'Sem III', code: 'HIS-DMJ-5', title: 'History of India: 550 C.E. – 1200 C.E.', credits: '4 Credits', units: 'Huna Invasion, Harshvardhan, Rajputs, North/South Dynasties (Chalukya, Rashtrakuta, Chola, Pallava), Tripartite Struggle' },
-                    { sem: 'Sem IV', code: 'HIS-DMJ-6', title: 'History of Europe: 1789 – 1919 C.E.', credits: '4 Credits', units: 'Napoleon & Congress of Vienna, Unification of Germany & Italy, Capitalism/Socialism/Imperialism, Russian Revolution & WWI' },
-                    { sem: 'Sem IV', code: 'HIS-DMJ-7', title: 'History of India: 1200 – 1707 C.E.', credits: '4 Credits', units: 'Delhi Sultanate, Vijayanagara & Bahmani, Mughals & Sher Shah, Aurangzeb & Marathas, Bhakti/Sufi & Culture' },
-                    { sem: 'Sem IV', code: 'HIS-DMJ-8', title: 'History of Modern World: 1919 – 1945 C.E.', credits: '4 Credits', units: 'Paris Peace Conference & League of Nations, Fascism & Nazism, Great Depression & New Deal, WWII & United Nations' },
-                    { sem: 'Minor', code: 'HIS-MN-1', title: 'History of India (Earliest to 650 C.E.)', credits: '4 Credits', units: 'Pre-History & Harappa, Jainism/Buddhism & Mauryas, Guptas & Harshvardhana, Chalukyas, Pallavas & Cholas' },
-                    { sem: 'Minor', code: 'HIS-MN-2', title: 'History of India (650 – 1707 A.D.)', credits: '4 Credits', units: 'Delhi Sultanate, Sufism & Bhakti, Mughals & Mansabdari, Maratha State (Shivaji)' },
-                    { sem: 'MDC', code: 'HIS-MDC-1', title: 'Introductory History', credits: '3 Credits', units: 'Definition & Concept, Sources of History, Interdisciplinary Approach, Significance & Trends' }
-                ]
-            }
-        };
-
-        const modal = document.getElementById('syllabus-modal');
-        function openSyllabusModal(key) {
-            const subject = syllabusData[key];
-            if (!subject) return;
-            document.getElementById('modal-title').textContent = subject.name;
-            document.getElementById('modal-body').innerHTML = subject.items.map(item => `
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex items-center gap-2">
-                            <span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold uppercase">${item.sem}</span>
-                            <span class="inline-block px-2 py-0.5 rounded bg-navy-900/10 text-navy-900 text-[10px] font-bold">${item.code}</span>
-                        </div>
-                        <span class="text-[11px] font-semibold text-emerald-700">${item.credits}</span>
-                    </div>
-                    <h4 class="font-display font-bold text-slate-900 text-sm">${item.title}</h4>
-                    <p class="text-xs text-slate-600 leading-relaxed">${item.units}</p>
-                </div>
-            `).join('');
-            modal.classList.remove('hidden');
-        }
-        function closeSyllabusModal() { modal.classList.add('hidden'); }
-        modal.addEventListener('click', (e) => { if (e.target === modal) closeSyllabusModal(); });
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeSyllabusModal(); });
-
-        const mobileMenu = document.getElementById('mobile-menu');
-        const iconOpen = document.getElementById('icon-open');
-        const iconClose = document.getElementById('icon-close');
-        function toggleMobileMenu() {
-            const hidden = mobileMenu.classList.contains('hidden');
-            mobileMenu.classList.toggle('hidden');
-            iconOpen.classList.toggle('hidden', hidden);
-            iconClose.classList.toggle('hidden', !hidden);
-        }
-        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+        document.getElementById('year').textContent = new Date().getFullYear();
     </script>
 </body>
 </html>

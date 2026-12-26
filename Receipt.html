@@ -168,7 +168,7 @@
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">क्रमांक (Roll No.) *</label>
-                                <input id="r-roll" type="text" required placeholder="e.g. 26BA001" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-400 outline-none">
+                                <input id="r-roll" type="text" required placeholder="e.g. 54" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-400 outline-none">
                             </div>
                         </div>
 
@@ -179,7 +179,7 @@
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">वर्ष (Year)</label>
-                                <input id="r-year" type="text" value="" placeholder="e.g. 2026" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-400 outline-none">
+                                <input id="r-year" type="text" placeholder="e.g. 2026" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-400 outline-none">
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">सत्र (Session)</label>
@@ -189,8 +189,11 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Student Mobile / WhatsApp *</label>
-                                <input id="r-mobile" type="tel" required placeholder="+91-XXXXXXXXXX" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-400 outline-none">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">भुगतान का माध्यम (Payment Mode) *</label>
+                                <select id="r-payment-mode" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-amber-400 outline-none">
+                                    <option value="नकद (Cash)">नकद (Cash)</option>
+                                    <option value="ऑनलाइन (Online)">ऑनलाइन (Online)</option>
+                                </select>
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">प्राप्तकर्ता (Received By)</label>
@@ -220,15 +223,6 @@
                             </button>
                             <button type="button" onclick="window.print()" class="w-full py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-display font-bold text-sm transition shadow-sm">
                                 Print / Save as PDF
-                            </button>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-3">
-                            <button type="button" onclick="sendWhatsApp()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition">
-                                Send on WhatsApp
-                            </button>
-                            <button type="button" onclick="sendSMS()" class="w-full py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs transition">
-                                Send as SMS
                             </button>
                         </div>
                     </form>
@@ -306,13 +300,16 @@
                             </tfoot>
                         </table>
 
-                        <div class="mt-4 text-xs sm:text-sm font-semibold space-y-6">
+                        <div class="mt-4 text-xs sm:text-sm font-semibold space-y-5">
                             <div class="flex gap-1">
                                 <span class="shrink-0">शब्दों में रु०</span>
                                 <span id="p-words" class="flex-1 border-b border-dotted border-slate-700 font-bold">शून्य रुपये मात्र</span>
                             </div>
                             <div class="flex justify-between items-end pt-2">
-                                <span class="text-[10px] text-slate-500">Digital Receipt &bull; BTSDC</span>
+                                <div class="space-y-0.5">
+                                    <p class="text-xs font-bold text-slate-800">भुगतान का माध्यम: <span id="p-payment-mode" class="text-rose-800">नकद (Cash)</span></p>
+                                    <span class="block text-[10px] text-slate-500">Digital Receipt &bull; BTSDC</span>
+                                </div>
                                 <div class="text-center">
                                     <p id="p-receiver" class="text-xs font-bold min-h-[16px]"></p>
                                     <p class="border-t border-slate-700 pt-1 px-6 text-xs font-bold">प्राप्तकर्ता</p>
@@ -331,7 +328,7 @@
                         <p class="text-xs text-slate-500">All added receipts are stored locally on this device. Export all records at once to Excel.</p>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <input id="record-search" type="text" placeholder="Search name, roll no, receipt no..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs outline-none focus:ring-2 focus:ring-amber-400">
+                        <input id="record-search" type="text" placeholder="Search name, roll no, mode..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs outline-none focus:ring-2 focus:ring-amber-400">
                         <button type="button" onclick="exportReceiptsToExcel()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
                             Export to Excel (.xlsx)
                         </button>
@@ -350,7 +347,7 @@
                                 <th class="p-3 font-bold">नाम</th>
                                 <th class="p-3 font-bold">क्रमांक</th>
                                 <th class="p-3 font-bold">कोर्स / सत्र</th>
-                                <th class="p-3 font-bold">मोबाइल</th>
+                                <th class="p-3 font-bold">माध्यम</th>
                                 <th class="p-3 font-bold text-right">कुल योग</th>
                                 <th class="p-3 font-bold text-center">Actions</th>
                             </tr>
@@ -432,6 +429,7 @@
         function setDefaults() {
             document.getElementById('r-date').value = new Date().toISOString().slice(0, 10);
             document.getElementById('r-no').value = getNextReceiptNo();
+            document.getElementById('r-payment-mode').value = 'नकद (Cash)';
         }
 
         function getNextReceiptNo() {
@@ -441,7 +439,7 @@
         }
 
         function attachLivePreviewListeners() {
-            ['r-no', 'r-date', 'r-course', 'r-name', 'r-roll', 'r-part', 'r-year', 'r-session', 'r-receiver']
+            ['r-no', 'r-date', 'r-course', 'r-name', 'r-roll', 'r-part', 'r-year', 'r-session', 'r-payment-mode', 'r-receiver']
                 .forEach(id => document.getElementById(id).addEventListener('input', updatePreview));
             document.querySelectorAll('.fee-input').forEach(inp => inp.addEventListener('input', updatePreview));
         }
@@ -464,7 +462,7 @@
                 part: document.getElementById('r-part').value.trim(),
                 year: document.getElementById('r-year').value.trim(),
                 session: document.getElementById('r-session').value.trim(),
-                mobile: document.getElementById('r-mobile').value.trim(),
+                paymentMode: document.getElementById('r-payment-mode').value,
                 receiver: document.getElementById('r-receiver').value.trim(),
                 fees,
                 total: Number(total.toFixed(2)),
@@ -482,6 +480,7 @@
             document.getElementById('p-part').textContent = data.part;
             document.getElementById('p-year').textContent = data.year;
             document.getElementById('p-session').textContent = data.session;
+            document.getElementById('p-payment-mode').textContent = data.paymentMode;
             document.getElementById('p-receiver').textContent = data.receiver;
 
             document.getElementById('preview-fee-rows').innerHTML = data.fees.map(f => {
@@ -517,7 +516,6 @@
             renderRecordsTable();
             showToast(`Receipt #${data.no} saved locally! (Total saved: ${receipts.length})`);
 
-            // Auto-advance receipt number for the next student
             document.getElementById('r-no').value = getNextReceiptNo();
             updatePreview();
         }
@@ -546,7 +544,7 @@
                 r.name.toLowerCase().includes(q) ||
                 r.roll.toLowerCase().includes(q) ||
                 String(r.no).toLowerCase().includes(q) ||
-                r.mobile.toLowerCase().includes(q)
+                (r.paymentMode || '').toLowerCase().includes(q)
             );
 
             if (filtered.length === 0) {
@@ -557,22 +555,25 @@
 
             const grandTotal = filtered.reduce((sum, r) => sum + (Number(r.total) || 0), 0);
 
-            tbody.innerHTML = filtered.map(r => `
+            tbody.innerHTML = filtered.map(r => {
+                const mode = r.paymentMode || 'नकद (Cash)';
+                const isOnline = mode.toLowerCase().includes('online') || mode.includes('ऑनलाइन');
+                const badgeClass = isOnline ? 'bg-sky-100 text-sky-800' : 'bg-amber-100 text-amber-800';
+                return `
                 <tr class="hover:bg-slate-50">
                     <td class="p-3 font-bold text-rose-700">${escapeHtml(r.no)}</td>
                     <td class="p-3">${escapeHtml(r.date)}</td>
                     <td class="p-3 font-semibold text-navy-900">${escapeHtml(r.name)}</td>
                     <td class="p-3">${escapeHtml(r.roll)}</td>
                     <td class="p-3">${escapeHtml(r.course)} / ${escapeHtml(r.session)}</td>
-                    <td class="p-3">${escapeHtml(r.mobile)}</td>
+                    <td class="p-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${badgeClass}">${escapeHtml(mode)}</span></td>
                     <td class="p-3 text-right font-bold">₹ ${Number(r.total).toFixed(2)}</td>
                     <td class="p-3 text-center space-x-1 whitespace-nowrap">
                         <button type="button" onclick="loadReceiptIntoForm('${r.id}')" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 font-bold hover:bg-amber-200">View/Print</button>
-                        <button type="button" onclick="sendWhatsAppFor('${r.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold hover:bg-emerald-200">WhatsApp</button>
                         <button type="button" onclick="deleteReceipt('${r.id}')" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold hover:bg-rose-200">Del</button>
                     </td>
-                </tr>
-            `).join('');
+                </tr>`;
+            }).join('');
 
             tfoot.innerHTML = `
                 <tr>
@@ -595,7 +596,6 @@
                 return;
             }
 
-            // Build rows with all student details + all 18 fee heads
             const rows = receipts.map(r => {
                 const row = {
                     'Receipt No': r.no,
@@ -606,7 +606,7 @@
                     'Part / Sem': r.part,
                     'Year': r.year,
                     'Session': r.session,
-                    'Mobile': r.mobile,
+                    'Payment Mode': r.paymentMode || 'नकद (Cash)',
                     'Received By': r.receiver
                 };
                 FEE_HEADS.forEach((label, idx) => {
@@ -618,12 +618,11 @@
                 return row;
             });
 
-            // Add Grand Total row at the bottom
             const totalRow = {
                 'Receipt No': '',
                 'Date': '',
                 'Student Name': `GRAND TOTAL (${receipts.length} Receipts)`,
-                'Roll No': '', 'Course': '', 'Part / Sem': '', 'Year': '', 'Session': '', 'Mobile': '', 'Received By': ''
+                'Roll No': '', 'Course': '', 'Part / Sem': '', 'Year': '', 'Session': '', 'Payment Mode': '', 'Received By': ''
             };
             FEE_HEADS.forEach((label, idx) => {
                 const colKey = `${String(idx + 1).padStart(2, '0')} ${label}`;
@@ -634,7 +633,6 @@
             rows.push(totalRow);
 
             const ws = XLSX.utils.json_to_sheet(rows);
-            // Set comfortable column widths
             ws['!cols'] = Object.keys(rows[0]).map(k => ({ wch: Math.max(k.length + 4, 14) }));
 
             const wb = XLSX.utils.book_new();
@@ -655,7 +653,7 @@
             document.getElementById('r-part').value = r.part;
             document.getElementById('r-year').value = r.year;
             document.getElementById('r-session').value = r.session;
-            document.getElementById('r-mobile').value = r.mobile;
+            document.getElementById('r-payment-mode').value = r.paymentMode || 'नकद (Cash)';
             document.getElementById('r-receiver').value = r.receiver;
             r.fees.forEach((f, idx) => {
                 const inp = document.querySelector(`[data-fee-idx="${idx}"]`);
@@ -682,48 +680,6 @@
             document.getElementById('r-no').value = getNextReceiptNo();
             updatePreview();
             showToast('All local receipts cleared.');
-        }
-
-        function buildMessageText(data) {
-            const paidItems = data.fees
-                .filter(f => f.amount > 0)
-                .map(f => `${f.no}. ${f.label}: ₹${f.amount.toFixed(2)}`)
-                .join('\n');
-
-            return `*बोकारो थर्मल संध्याकालीन डिग्री कॉलेज (BTSDC)*\n` +
-                `डिजिटल शुल्क रसीद (Admission Fee Receipt)\n` +
-                `--------------------------------\n` +
-                `संख्या: ${data.no}\n` +
-                `दिनांक: ${data.date}\n` +
-                `नाम: ${data.name}\n` +
-                `क्रमांक: ${data.roll}\n` +
-                `कोर्स/भाग/सत्र: ${data.course} | ${data.part} | ${data.session}\n` +
-                `--------------------------------\n` +
-                `${paidItems}\n` +
-                `--------------------------------\n` +
-                `*कुल योग: ₹${data.total.toFixed(2)}*\n` +
-                `प्राप्तकर्ता: ${data.receiver || 'BTSDC Office'}`;
-        }
-
-        function sendWhatsApp() {
-            const data = getCurrentFormData();
-            if (!data.mobile) { showToast('Enter student mobile number first.'); return; }
-            const phone = data.mobile.replace(/[^0-9]/g, '');
-            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(buildMessageText(data))}`, '_blank');
-        }
-
-        function sendWhatsAppFor(id) {
-            const r = receipts.find(x => x.id === id);
-            if (!r || !r.mobile) return;
-            const phone = r.mobile.replace(/[^0-9]/g, '');
-            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(buildMessageText(r))}`, '_blank');
-        }
-
-        function sendSMS() {
-            const data = getCurrentFormData();
-            if (!data.mobile) { showToast('Enter student mobile number first.'); return; }
-            const phone = data.mobile.replace(/[^0-9+]/g, '');
-            window.location.href = `sms:${phone}?body=${encodeURIComponent(buildMessageText(data))}`;
         }
 
         function resetForm() {
